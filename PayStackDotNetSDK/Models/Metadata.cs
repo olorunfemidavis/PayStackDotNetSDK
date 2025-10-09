@@ -25,7 +25,7 @@ namespace PayStackDotNetSDK.Models
         public string Value { get; set; }
         // ✅ Add this constructor
 
-        public CustomField() { }
+        //public CustomField() { }
 
         public CustomField(string displayName, string variableName, string value)
         {

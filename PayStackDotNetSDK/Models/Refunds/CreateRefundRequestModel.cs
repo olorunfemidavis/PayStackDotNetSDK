@@ -11,7 +11,7 @@ namespace PayStackDotNetSDK.Models.Refunds
         /// <summary>
         /// amount(optional) : How much in kobo to be refunded to the customer.Amount is optional(defaults to original transaction amount) and cannot be more than the original transaction amount.
         /// </summary>
-        public int amount { get; set; }
+        public long amount { get; set; }
         /// <summary>
         /// currency: Three-letter ISO currency
         /// </summary>

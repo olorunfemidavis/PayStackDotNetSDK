@@ -59,7 +59,7 @@ namespace PayStackDotNetSDK.Models.Transactions
         public string risk_action { get; set; }
         public object international_format_phone { get; set; }
         
-        public int id { get; set; }
+        public long id { get; set; }
         public string customer_code { get; set; }
         public string first_name { get; set; }
         public string last_name { get; set; }
@@ -85,7 +85,7 @@ namespace PayStackDotNetSDK.Models.Transactions
         //public Plan_Object plan_object { get; set; }
         public Subaccount subaccount { get; set; }
         
-        public int amount { get; set; }
+        public long amount { get; set; }
         public string currency { get; set; }
         public DateTime transaction_date { get; set; }
         public string status { get; set; }
@@ -104,7 +104,7 @@ namespace PayStackDotNetSDK.Models.Transactions
     
     public class Subaccount
     {
-        public int id { get; set; }
+        public long id { get; set; }
         public string subaccount_code { get; set; }
         public string business_name { get; set; }
         public string description { get; set; }

@@ -15,15 +15,12 @@ namespace PayStackDotNetSDK.Builders
 
         public MetadataBuilder AddCustomField(string displayName, string variableName, string value)
         {
-            _metadata.CustomFields.Add(new CustomField
-            {
-                DisplayName = displayName,
-                VariableName = variableName,
-                Value = value
-            });
+            // ✅ Correct usage of constructor
+            _metadata.CustomFields.Add(new CustomField(displayName, variableName, value));
             return this;
         }
 
         public Metadata Build() => _metadata;
     }
+
 }

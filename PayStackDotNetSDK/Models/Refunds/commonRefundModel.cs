@@ -5,7 +5,7 @@ namespace PayStackDotNetSDK.Models.Refunds
     public class RefundData
     {
         public RefundTransaction transaction { get; set; }
-        public int integration { get; set; }
+        public long integration { get; set; }
         public int deducted_amount { get; set; }
         public string channel { get; set; }
         public string merchant_note { get; set; }
@@ -15,19 +15,19 @@ namespace PayStackDotNetSDK.Models.Refunds
         public DateTime expected_at { get; set; }
         public string currency { get; set; }
         public string domain { get; set; }
-        public int amount { get; set; }
+        public long amount { get; set; }
         public bool fully_deducted { get; set; }
-        public int id { get; set; }
+        public long id { get; set; }
         public DateTime createdAt { get; set; }
         public DateTime updatedAt { get; set; }
     }
 
     public class RefundTransaction
     {
-        public int id { get; set; }
+        public long id { get; set; }
         public string domain { get; set; }
         public string reference { get; set; }
-        public int amount { get; set; }
+        public long amount { get; set; }
         public DateTime paid_at { get; set; }
         public string channel { get; set; }
         public string currency { get; set; }

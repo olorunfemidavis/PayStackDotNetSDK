@@ -13,14 +13,14 @@ namespace PayStackDotNetSDK.Models.Refunds
 
     public class RefundListData
     {
-        public int integration { get; set; }
-        public int transaction { get; set; }
+        public long integration { get; set; }
+        public long transaction { get; set; }
         public object dispute { get; set; }
         public object settlement { get; set; }
-        public int id { get; set; }
+        public long id { get; set; }
         public string domain { get; set; }
         public string currency { get; set; }
-        public int amount { get; set; }
+        public long amount { get; set; }
         public string status { get; set; }
         public object refunded_at { get; set; }
         public string refunded_by { get; set; }

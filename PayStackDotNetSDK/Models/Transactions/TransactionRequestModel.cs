@@ -12,7 +12,7 @@ namespace PayStackDotNetSDK.Models.Transactions
         /// <summary>
         /// (required) - Amount in kobo
         /// </summary>
-        public int amount { get; set; }
+        public long amount { get; set; }
         /// <summary>
         /// The code for the subaccount that owns the payment.
         /// </summary>
@@ -48,7 +48,7 @@ namespace PayStackDotNetSDK.Models.Transactions
         /// <summary>
         /// Stringified JSON object. Add a custom_fields attribute which has an array of objects if you would like the fields to be added to your transaction when displayed on the dashboard.
         /// </summary>
-        public Metadata metadata { get; set; } = null;
+        public Metadata metadata { get; set; } = new Metadata();
         public string currency { get; set; } = Constants.Currency.Naira;
         public string firstName { get; set; } = null;
         public string lastName { get; set; } = null;
