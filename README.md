@@ -231,7 +231,49 @@ using PayStackDotNetSDK.Models.Transactions;
             var connectionInstance = new PaystackTransaction(Credential.Key);
             var response = await connectionInstance.CheckAuthorization("authorization_code", "email@email.com", 4000, PayStackDotNetSDK.Helpers.Constants.Currency.Naira);
         }
-    
+
+
+  #### Initialize Transaction with Metadata
+
+        /// <summary>
+        /// Implementation using the Metadata Builder
+        /// </summary>
+        protected async void InitializeTransactionWithMetadata()
+        {
+        var paystack = new PaystackTransaction(Credential.Key);
+
+        // Build metadata using the builder pattern
+        var meta = new MetadataBuilder()
+            .AddField("cart_id", 398)
+            .AddField("promo_code", "WELCOME50")
+            .AddCustomField("Invoice ID", "invoice_id", "INV001")
+            .AddCustomField("Cart Items", "cart_items", "3 bananas, 12 mangoes")
+            .Build();
+
+    // Build transaction request with metadata
+    var transactionRequest = new InitializeTransactionBuilder()
+        .WithEmail("user@example.com")
+        .WithAmount(10000)
+        .WithReference("TXN-001")
+        .WithCurrency("NGN")
+        .WithCallbackUrl("https://yourapp.com/payment/callback")
+        .WithMetadata(meta)
+        .Build();
+
+    // Initialize transaction
+    var response = await paystack.InitializeTransaction(transactionRequest);
+
+    if (response.status)
+    {
+        // Redirect to authorization URL on success
+        Response.Redirect(response.data.authorization_url);
+    }
+    else
+    {
+        // Handle unsuccessful initialization
+    }
+    }
+
 
 
 ### Customers
