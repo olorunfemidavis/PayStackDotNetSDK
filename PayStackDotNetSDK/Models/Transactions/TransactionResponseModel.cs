@@ -10,10 +10,10 @@ namespace PayStackDotNetSDK.Models.Transactions
         public Data data { get; set; }
     }
 
-    public class Metadata
-    {
-        public string referrer { get; set; }
-    }
+    //public class Metadata
+    //{
+    //    public string referrer { get; set; }
+    //}
 
     public class History
     {
@@ -55,7 +55,7 @@ namespace PayStackDotNetSDK.Models.Transactions
     public class Customer
     {
         public string phone { get; set; }
-        public Metadata metadata { get; set; }
+        public Metadata metadata { get; set; } = new Metadata();
         public string risk_action { get; set; }
         public object international_format_phone { get; set; }
         

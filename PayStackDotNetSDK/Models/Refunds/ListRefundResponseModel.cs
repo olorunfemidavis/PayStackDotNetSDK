@@ -7,35 +7,31 @@ namespace PayStackDotNetSDK.Models.Refunds
     {
         public bool status { get; set; }
         public string message { get; set; }
-        public List<Refund> data { get; set; }
-        public Meta meta { get; set; }
-    }
-    public class Refund
-    {
-        public int integration { get; set; }
-        public string domain { get; set; }
-        public int transaction { get; set; }
-        public int dispute { get; set; }
-        public int amount { get; set; }
-        public string currency { get; set; }
-        public string channel { get; set; }
-        public object deducted_amount { get; set; }
-        public int fully_deducted { get; set; }
-        public string status { get; set; }
-        public string refunded_by { get; set; }
-        public DateTime refunded_at { get; set; }
-        public DateTime expected_at { get; set; }
-        public object settlement { get; set; }
-        public string customer_note { get; set; }
-        public string merchant_note { get; set; }
-        public object bank_reference { get; set; }
-        public int id { get; set; }
-        public DateTime created_at { get; set; }
-        public DateTime updated_at { get; set; }
-        public int is_deleted { get; set; }
+        public List<RefundListData> data { get; set; }
+        public RefundListMeta meta { get; set; }
     }
 
-    public class Meta
+    public class RefundListData
+    {
+        public int integration { get; set; }
+        public int transaction { get; set; }
+        public object dispute { get; set; }
+        public object settlement { get; set; }
+        public int id { get; set; }
+        public string domain { get; set; }
+        public string currency { get; set; }
+        public int amount { get; set; }
+        public string status { get; set; }
+        public object refunded_at { get; set; }
+        public string refunded_by { get; set; }
+        public string customer_note { get; set; }
+        public string merchant_note { get; set; }
+        public int deducted_amount { get; set; }
+        public bool fully_deducted { get; set; }
+        public DateTime createdAt { get; set; }
+    }
+
+    public class RefundListMeta
     {
         public int total { get; set; }
         public int skipped { get; set; }
@@ -43,5 +39,4 @@ namespace PayStackDotNetSDK.Models.Refunds
         public int page { get; set; }
         public int pageCount { get; set; }
     }
-
 }
