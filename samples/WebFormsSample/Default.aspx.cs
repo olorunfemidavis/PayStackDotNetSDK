@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using PayStackDotNetSDK.Methods.Transactions;
-using Tester.Web.Helpers;
+using WebFormsSample.Helpers;
 using PayStackDotNetSDK.Models.Transactions;
 using PayStackDotNetSDK.Methods.Banks;
 using PayStackDotNetSDK.Methods.Customers;
 using Newtonsoft.Json;
 using System.Web.Script.Serialization;
 
-namespace Tester.Web
+namespace WebFormsSample
 {
     public partial class Default : System.Web.UI.Page
     {

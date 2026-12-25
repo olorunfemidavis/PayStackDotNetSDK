@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Store.Master" AutoEventWireup="true" Async="true" CodeBehind="Default.aspx.cs" Inherits="Tester.Web.Default" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Store.Master" AutoEventWireup="true" Async="true" CodeBehind="Default.aspx.cs" Inherits="WebFormsSample.Default" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>

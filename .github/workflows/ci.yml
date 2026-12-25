@@ -17,6 +17,5 @@ jobs:
         with:
           dotnet-version: 11.0.x
       # The live tests need a Paystack key, so only the offline tests run here.
-      - run: dotnet test PayStackDotNetSDK.Tests -c Release --filter "Category!=Live"
-      - run: dotnet build Tester.Console -c Release
-      - run: dotnet build ConsoleApp1 -c Release
+      - run: dotnet test tests/PayStackDotNetSDK.Tests -c Release --filter "Category!=Live"
+      - run: dotnet build samples/ConsoleSample -c Release
