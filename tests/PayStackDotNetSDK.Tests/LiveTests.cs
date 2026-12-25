@@ -64,7 +64,7 @@ namespace PayStackDotNetSDK.Tests
         public static void OkOrNotAllowed(bool status, string message)
         {
             if (!status && message != null && (message.Contains("starter business") || message.Contains("cannot add subaccount") || message.Contains("daily limit")
-                || message.Contains("not available for your business") || message.Contains("not enabled for") || message.Contains("not eligible for") || message.Contains("No disputes found")))
+                || message.Contains("not available for your business") || message.Contains("not enabled for") || message.Contains("not yet available in your country") || message.Contains("not eligible for") || message.Contains("No disputes found")))
                 Assert.Skip("This Paystack account cannot do this: " + message);
             Ok(status, message);
         }
