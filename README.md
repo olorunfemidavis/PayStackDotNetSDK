@@ -1,4 +1,6 @@
 # PayStackDotNetSDK
+[![NuGet](https://img.shields.io/nuget/vpre/PayStackDotNetSDK)](https://www.nuget.org/packages/PayStackDotNetSDK) [![Release](https://img.shields.io/github/v/release/olorunfemidavis/PayStackDotNetSDK?include_prereleases)](https://github.com/olorunfemidavis/PayStackDotNetSDK/releases)
+
 PayStackDotNetSDK API is a collection of all PayStack endpoints that C# developers can take advantage of to build financial solutions in Nigeria. 
 Visit [Paystack](https://paystack.com) for Setup.
 
