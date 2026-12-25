@@ -237,6 +237,33 @@ using PayStackDotNetSDK.Models.Transactions;
     
 
 
+### Webhooks
+Check that an event came from Paystack before you use it. Pass the raw request body, before any JSON parsing.
+Get the signing secret (`whsec_`) from your Paystack dashboard, under Developers, API configuration.
+
+    using PayStackDotNetSDK.Helpers;
+
+    app.MapPost("/paystack/webhook", async (HttpRequest request) =>
+    {
+        using var buffer = new MemoryStream();
+        await request.Body.CopyToAsync(buffer);
+        var body = buffer.ToArray();
+
+        var secret = Environment.GetEnvironmentVariable("paystack_webhook_secret");
+        if (!PaystackWebhook.Verify(body, request.Headers[PaystackWebhook.SignatureHeader], secret))
+            return Results.Unauthorized();
+
+        var webhook = PaystackWebhook.Parse(body);
+        if (webhook.Event == "charge.success")
+        {
+            var transaction = webhook.ReadData<PayStackDotNetSDK.Models.Transactions.Data>();
+            // Paystack can send the same event twice. Skip references you have already handled.
+        }
+        return Results.Ok();
+    });
+
+If your events only carry the older `x-paystack-signature` header, use `PaystackWebhook.VerifyLegacy` with your secret key.
+
 ### Customers
 add namespaces: 
 using PayStackDotNetSDK.Methods.Customers;
