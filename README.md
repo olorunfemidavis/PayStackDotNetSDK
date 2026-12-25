@@ -99,6 +99,53 @@ var refund = await new PaystackRefund(key).CreateRefund(new CreateRefundRequestM
 
 To refund the full amount, use `CreateRefund("order-1001")`.
 
+## Split a payment
+
+Share a payment between your account and a subaccount:
+
+```csharp
+using System.Collections.Generic;
+using PayStackDotNetSDK.Methods.Splits;
+using PayStackDotNetSDK.Methods.Transactions;
+using PayStackDotNetSDK.Models.Splits;
+using PayStackDotNetSDK.Models.Transactions;
+
+var split = await new PaystackSplit(key).CreateSplit(new SplitRequest
+{
+    name = "Shop and rider",
+    type = "percentage",
+    currency = "NGN",
+    subaccounts = new List<SplitShare> { new SplitShare { subaccount = "ACCT_xxx", share = 20 } }
+});
+
+var payment = await new PaystackTransaction(key).InitializeTransaction(new TransactionRequestModel
+{
+    email = "customer@example.com",
+    amount = 500000,
+    split_code = split.data.split_code
+});
+```
+
+## Give a customer an account number
+
+```csharp
+using PayStackDotNetSDK.Methods.DedicatedAccounts;
+using PayStackDotNetSDK.Models.DedicatedAccounts;
+
+var account = await new PaystackDedicatedAccount(key).CreateDedicatedAccount(new DedicatedAccountRequest
+{
+    customer = "CUS_xxx",
+    preferred_bank = "wema-bank" // use "test-bank" with a test key
+});
+
+if (account.status)
+{
+    // Show account.data.bank.name and account.data.account_number to the customer.
+}
+```
+
+Paystack must approve your business for this feature first.
+
 ## Webhooks
 
 Paystack calls your webhook when something happens, such as a payment. Check that the call really came from Paystack before you use it. Always pass the raw request body, before any JSON parsing.
@@ -154,9 +201,17 @@ Create the class with your key, then call its methods. Every method is async and
 | Account and card checks | `PaystackVerification` | `PayStackDotNetSDK.Methods.Verifications` |
 | Banks | `PaystackListedBanks` | `PayStackDotNetSDK.Methods.Banks` |
 | Payment session timeout | `PaystackControlPanel` | `PayStackDotNetSDK.Methods.ControlPanels` |
+| Transaction splits | `PaystackSplit` | `PayStackDotNetSDK.Methods.Splits` |
+| Dedicated virtual accounts | `PaystackDedicatedAccount` | `PayStackDotNetSDK.Methods.DedicatedAccounts` |
+| Direct debit | `PaystackDirectDebit` | `PayStackDotNetSDK.Methods.DirectDebits` |
+| Disputes | `PaystackDispute` | `PayStackDotNetSDK.Methods.Disputes` |
+| Preauthorization (South Africa) | `PaystackPreauthorization` | `PayStackDotNetSDK.Methods.Preauthorizations` |
+| Webhook endpoints | `PaystackWebhookEndpoint` | `PayStackDotNetSDK.Methods.Webhooks` |
+| Webhook events and resends | `PaystackWebhookEvent` | `PayStackDotNetSDK.Methods.Webhooks` |
+| Countries and states | `PaystackMiscellaneous` | `PayStackDotNetSDK.Methods.Miscellaneous` |
 | Webhook checks | `PaystackWebhook` | `PayStackDotNetSDK.Helpers` |
 
-Not covered yet: transaction splits, dedicated virtual accounts, direct debit, disputes, preauthorization, terminals, products, storefronts, orders and Apple Pay.
+Not covered yet: terminals, virtual terminals, products, storefronts, orders and Apple Pay domains.
 
 The [Paystack API reference](https://paystack.com/docs/api/) explains every field.
 
