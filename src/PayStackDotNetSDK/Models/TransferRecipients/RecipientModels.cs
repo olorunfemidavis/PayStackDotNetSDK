@@ -39,6 +39,8 @@ namespace PayStackDotNetSDK.Models.TransferRecipients
     public class BulkRecipientError
     {
         public string message { get; set; }
+        /// <summary>The field that was wrong</summary>
+        public string field { get; set; }
         /// <summary>The recipients that failed for this reason</summary>
         public object records { get; set; }
     }
