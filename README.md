@@ -228,6 +228,10 @@ The [Paystack API reference](https://paystack.com/docs/api/) explains every fiel
 - `CheckAuthorization` no longer works, because Paystack removed that feature.
 - Fetch a customer by email or customer code. Paystack no longer accepts the numeric id.
 
+## What changed
+
+See the [changelog](https://github.com/olorunfemidavis/PayStackDotNetSDK/wiki/Changelog).
+
 ## Repository layout
 
 | Folder | What is in it |
