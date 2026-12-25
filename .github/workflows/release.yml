@@ -35,7 +35,7 @@ jobs:
       - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
         id: login
         with:
-          user: OlorunfemiAjibulu
+          user: OlorunfemiAjibulu # The nuget.org account name, which cannot be changed.
       - run: dotnet nuget push "packages-out/*.nupkg" --api-key "$NUGET_KEY" --source https://api.nuget.org/v3/index.json
         env:
           NUGET_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
