@@ -1,0 +1,41 @@
+# Publishing a GitHub release sends the package to NuGet, using the release tag as the version (v1.5.0 becomes 1.5.0).
+# There is no stored key. nuget.org trusts this file through a Trusted Publishing policy.
+name: Publish to NuGet
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: 11.0.x
+      - name: Read the version from the tag
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="${TAG#v}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "The tag must look like v1.5.0 or v1.5.0-rc"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - run: dotnet test PayStackDotNetSDK.Tests -c Release --filter "Category!=Live"
+      - run: dotnet pack PayStackDotNetSDK -c Release -p:GeneratePackageOnBuild=false -p:Version="$VERSION" -o packages-out
+      - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
+        id: login
+        with:
+          user: OlorunfemiAjibulu # The nuget.org account name, which cannot be changed.
+      - run: dotnet nuget push "packages-out/*.nupkg" --api-key "$NUGET_KEY" --source https://api.nuget.org/v3/index.json
+        env:
+          NUGET_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
