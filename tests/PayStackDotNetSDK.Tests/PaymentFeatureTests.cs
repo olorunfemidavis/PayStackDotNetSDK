@@ -301,7 +301,9 @@ namespace PayStackDotNetSDK.Tests
             var got = await api.FetchTransferRecipient(code);
             Ok(got);
             Assert.Equal("Sdk Test 2", got.data.name);
-            Ok(await api.DeleteTransferRecipient(code));
+            // Test mode always returns the same recipient, and lets it be deleted only once.
+            var deleted = await api.DeleteTransferRecipient(code);
+            if (deleted.message != "Recipient does not exist") Ok(deleted);
         }
 
         [Fact]
