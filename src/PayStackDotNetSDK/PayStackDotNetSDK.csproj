@@ -13,7 +13,7 @@
 		<RepositoryUrl>https://github.com/olorunfemidavis/PayStackDotNetSDK</RepositoryUrl>
 		<RepositoryType>Git</RepositoryType>
 		<PackageTags>paystack</PackageTags>
-		<PackageReleaseNotes>See https://github.com/olorunfemidavis/PayStackDotNetSDK/blob/master/CHANGELOG.md</PackageReleaseNotes>
+		<PackageReleaseNotes>See https://github.com/olorunfemidavis/PayStackDotNetSDK/wiki/Changelog</PackageReleaseNotes>
 		<PublishRepositoryUrl>true</PublishRepositoryUrl>
 		<IncludeSymbols>true</IncludeSymbols>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>

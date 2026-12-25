@@ -230,7 +230,7 @@ The [Paystack API reference](https://paystack.com/docs/api/) explains every fiel
 
 ## What changed
 
-See the [changelog](CHANGELOG.md).
+See the [changelog](https://github.com/olorunfemidavis/PayStackDotNetSDK/wiki/Changelog).
 
 ## Repository layout
 
