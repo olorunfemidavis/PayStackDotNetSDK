@@ -1,22 +1,19 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFramework>netstandard2.0</TargetFramework>
+		<TargetFrameworks>netstandard2.0;net11.0</TargetFrameworks>
 		<Authors>Olorunfemi Davis</Authors>
 		<Description>The Paystack .Net API Collection is a collection of all endpoints that C# developers can take advantage of to build financial solutions in Nigeria</Description>
 		<Copyright>MIT License</Copyright>
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-		<Version>1.4.5-rc</Version>
+		<Version>1.5.0-rc</Version>
 		<Company>huygensoft.com</Company>
-		<PackageProjectUrl>https://github.com/fzany/PayStackDotNetSDK</PackageProjectUrl>
-		<PackageIconUrl>https://res.cloudinary.com/booksrite/image/upload/v1528391286/favicon.png</PackageIconUrl>
-		<RepositoryUrl>https://github.com/fzany/PayStackDotNetSDK</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/olorunfemidavis/PayStackDotNetSDK</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/olorunfemidavis/PayStackDotNetSDK</RepositoryUrl>
 		<RepositoryType>Git</RepositoryType>
 		<PackageTags>paystack</PackageTags>
-		<PackageReleaseNotes>
-			Patch and compactibility with .net 6
-		</PackageReleaseNotes>
+		<PackageReleaseNotes>See https://github.com/olorunfemidavis/PayStackDotNetSDK/releases</PackageReleaseNotes>
 		<PublishRepositoryUrl>true</PublishRepositoryUrl>
 		<IncludeSymbols>true</IncludeSymbols>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
@@ -26,12 +23,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.SourceLink.GitHub" Version="1.0.0" PrivateAssets="All" />
-	</ItemGroup>
-
-
-	<ItemGroup>
-		<None Include="..\..\..\..\..\Downloads\favicon.png">
+		<None Include="favicon.png">
 		  <Pack>True</Pack>
 		  <PackagePath>\</PackagePath>
 		</None>
@@ -44,6 +36,10 @@
 
 	<ItemGroup>
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="PayStackDotNetSDK.Tests" />
 	</ItemGroup>
 
 </Project>

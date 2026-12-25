@@ -17,7 +17,7 @@ namespace PayStackDotNetSDK.Methods.Verifications
         }
         static String GetContent(Dictionary<string, string> values)
         {
-            return JsonConvert.SerializeObject(values);
+            return PaystackJson.Serialize(values);
         }
         static string GetUrl(String url)
         {
@@ -39,7 +39,7 @@ namespace PayStackDotNetSDK.Methods.Verifications
         {
             var url = GetUrl($"resolve_bvn/{bvn }");
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<ResolveBVNResponseModel>(getResult);
+            return PaystackJson.Deserialize<ResolveBVNResponseModel>(getResult);
         }
         /// <summary>
         /// GET Match BVN
@@ -56,7 +56,7 @@ namespace PayStackDotNetSDK.Methods.Verifications
         {
             var url = GetUrl($"match_bvn?account_number={account_number}&bank_code={bank_code}&bvn={bvn}");
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<MatchBVNResponseModel>(getResult);
+            return PaystackJson.Deserialize<MatchBVNResponseModel>(getResult);
         }
         /// <summary>
         /// GET Resolve Account Number
@@ -68,7 +68,7 @@ namespace PayStackDotNetSDK.Methods.Verifications
         {
             var url = GetUrl($"resolve?account_number={account_number}&bank_code={bank_code}");
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<ResolveAccountNumberResponseModel>(getResult);
+            return PaystackJson.Deserialize<ResolveAccountNumberResponseModel>(getResult);
         }
         /// <summary>
         /// GET Resolve Card BIN
@@ -80,7 +80,7 @@ namespace PayStackDotNetSDK.Methods.Verifications
         {
             var url = $"decision/bin/{bin}";
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<ResolveCardBinResponseModel>(getResult);
+            return PaystackJson.Deserialize<ResolveCardBinResponseModel>(getResult);
         }
 
         /// <summary>
@@ -104,7 +104,7 @@ namespace PayStackDotNetSDK.Methods.Verifications
             { "callback_url", $"{callback_url}" },
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<ResolvePhoneNumberResponseModel>(content);
+            return PaystackJson.Deserialize<ResolvePhoneNumberResponseModel>(content);
         }
     }
 }

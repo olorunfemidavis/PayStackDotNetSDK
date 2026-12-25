@@ -17,7 +17,7 @@ namespace PayStackDotNetSDK.Methods.Charges
         }
         static String GetContent(Dictionary<string, string> values)
         {
-            return JsonConvert.SerializeObject(values);
+            return PaystackJson.Serialize(values);
         }
         static string GetUrl(String url)
         {
@@ -37,8 +37,8 @@ namespace PayStackDotNetSDK.Methods.Charges
         public async Task<TokenizePaymentResponseModel> TokenizePayment(TokenizePaymentRequestModel paymentRequestModel)
         {
             string url = GetUrl("tokenize");
-            var content = await BaseClient.PostEntities(url, JsonConvert.SerializeObject(paymentRequestModel), this._secretKey);
-            return JsonConvert.DeserializeObject<TokenizePaymentResponseModel>(content);
+            var content = await BaseClient.PostEntities(url, PaystackJson.Serialize(paymentRequestModel), this._secretKey);
+            return PaystackJson.Deserialize<TokenizePaymentResponseModel>(content);
         }
         /// <summary>
         /// POST Charge
@@ -49,8 +49,8 @@ namespace PayStackDotNetSDK.Methods.Charges
         public async Task<TokenizePaymentResponseModel> ChargePayment(ChargePaymentRequestModel paymentRequestModel)
         {
             string url = GetUrl();
-            var content = await BaseClient.PostEntities(url, JsonConvert.SerializeObject(paymentRequestModel), this._secretKey);
-            return JsonConvert.DeserializeObject<TokenizePaymentResponseModel>(content);
+            var content = await BaseClient.PostEntities(url, PaystackJson.Serialize(paymentRequestModel), this._secretKey);
+            return PaystackJson.Deserialize<TokenizePaymentResponseModel>(content);
         }
         /// <summary>
         /// pin (required) - PIN submitted by user
@@ -68,7 +68,7 @@ namespace PayStackDotNetSDK.Methods.Charges
            { "reference", reference },
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<ChargesGeneralResponseModel>(content);
+            return PaystackJson.Deserialize<ChargesGeneralResponseModel>(content);
         }
 
         /// <summary>
@@ -87,7 +87,7 @@ namespace PayStackDotNetSDK.Methods.Charges
            { "reference", reference },
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<ChargesGeneralResponseModel>(content);
+            return PaystackJson.Deserialize<ChargesGeneralResponseModel>(content);
         }
         /// <summary>
         /// phone (required) - Phone number submitted by user
@@ -105,7 +105,7 @@ namespace PayStackDotNetSDK.Methods.Charges
            { "reference", reference },
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<ChargesGeneralResponseModel>(content);
+            return PaystackJson.Deserialize<ChargesGeneralResponseModel>(content);
         }
         /// <summary>
         /// Please provide birthday (YYYY-MM-DD) birthday (required) - Birthday number submitted by user
@@ -123,7 +123,7 @@ namespace PayStackDotNetSDK.Methods.Charges
            { "reference", reference },
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<ChargesGeneralResponseModel>(content);
+            return PaystackJson.Deserialize<ChargesGeneralResponseModel>(content);
         }
         /// <summary>
         /// GET Check pending charge
@@ -135,7 +135,7 @@ namespace PayStackDotNetSDK.Methods.Charges
         {
             var url = GetUrl(reference);
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<PendingChargeResponseModel>(getResult);
+            return PaystackJson.Deserialize<PendingChargeResponseModel>(getResult);
         }
     }
 }

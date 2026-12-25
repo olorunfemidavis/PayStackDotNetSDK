@@ -20,7 +20,7 @@ namespace PayStackDotNetSDK.Methods.Transfers
         }
         static String GetContent(Dictionary<string, string> values)
         {
-            return JsonConvert.SerializeObject(values);
+            return PaystackJson.Serialize(values);
         }
         static string GetUrl(String url)
         {
@@ -49,7 +49,7 @@ namespace PayStackDotNetSDK.Methods.Transfers
             { "source", source }
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<TransferInitiationResponseModel>(content);
+            return PaystackJson.Deserialize<TransferInitiationResponseModel>(content);
         }
         /// <summary>
         /// POST Initiate Transfer
@@ -59,8 +59,8 @@ namespace PayStackDotNetSDK.Methods.Transfers
         public async Task<TransferInitiationResponseModel> InitiateTransfer(TransferInitiationRequestModel requestModel)
         {
             string url = GetUrl();
-            var content = await BaseClient.PostEntities(url, JsonConvert.SerializeObject(requestModel), this._secretKey);
-            return JsonConvert.DeserializeObject<TransferInitiationResponseModel>(content);
+            var content = await BaseClient.PostEntities(url, PaystackJson.Serialize(requestModel), this._secretKey);
+            return PaystackJson.Deserialize<TransferInitiationResponseModel>(content);
         }
         /// <summary>
         /// GET List Transfers
@@ -70,7 +70,7 @@ namespace PayStackDotNetSDK.Methods.Transfers
         {
             var url = GetUrl();
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<TransferListResponseModel>(getResult);
+            return PaystackJson.Deserialize<TransferListResponseModel>(getResult);
         }
         /// <summary>
         /// GET List Transfers with params
@@ -80,12 +80,9 @@ namespace PayStackDotNetSDK.Methods.Transfers
         public async Task<TransferListResponseModel> ListTransfers(GeneralListRequestModel requestModel)
         {
             var url = GetUrl("?");
-            var properties = from p in requestModel.GetType().GetProperties()
-                             where p.GetValue(requestModel, null) != null
-                             select p.Name + "=" + HttpUtility.UrlEncode(p.GetValue(requestModel, null).ToString());
-            string queryString = url + String.Join("&", properties.ToArray());
+            string queryString = url + PaystackJson.Query(requestModel);
             var getResult = await BaseClient.GetEntities(queryString, this._secretKey);
-            return JsonConvert.DeserializeObject<TransferListResponseModel>(getResult);
+            return PaystackJson.Deserialize<TransferListResponseModel>(getResult);
 
         }
 
@@ -96,7 +93,7 @@ namespace PayStackDotNetSDK.Methods.Transfers
 
             var json = await response.Content.ReadAsStringAsync();
 
-            return JsonConvert.DeserializeObject<TransferModel>(json);
+            return PaystackJson.Deserialize<TransferModel>(json);
         }
 
         public async Task<FinalizeTransferResponseModel> FinalizeTransfer(string transfer_code, string otp)
@@ -108,19 +105,19 @@ namespace PayStackDotNetSDK.Methods.Transfers
            { "otp", $"{otp}" }
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<FinalizeTransferResponseModel>(content);
+            return PaystackJson.Deserialize<FinalizeTransferResponseModel>(content);
         }
         public async Task<GeneralResponseModel> InitiateBulkTransfer(List<TransferInitiationRequestModel> transfers, string currency = Constants.Currency.Naira, string source = Constants.Transfer.Source.Balance)
         {
             string url = GetUrl("bulk");
-            var values = new Dictionary<string, string>
+            var values = new Dictionary<string, object>
         {
            { "currency", currency },
-           { "transfers", JsonConvert.SerializeObject(transfers) },
+           { "transfers", transfers },
             { "source", source },
         };
-            var content = await BaseClient.PutEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<GeneralResponseModel>(content);
+            var content = await BaseClient.PostEntities(url, PaystackJson.Serialize(values), this._secretKey);
+            return PaystackJson.Deserialize<GeneralResponseModel>(content);
         }
     }
 }

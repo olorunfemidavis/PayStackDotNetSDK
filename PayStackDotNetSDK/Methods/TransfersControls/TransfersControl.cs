@@ -18,7 +18,7 @@ namespace PayStackDotNetSDK.Methods.TransfersControls
         }
         static String GetContent(Dictionary<string, string> values)
         {
-            return JsonConvert.SerializeObject(values);
+            return PaystackJson.Serialize(values);
         }
         static string GetUrl(String url)
         {
@@ -38,7 +38,7 @@ namespace PayStackDotNetSDK.Methods.TransfersControls
         {
             var url = GetUrl();
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<BalanceResponseModel>(getResult);
+            return PaystackJson.Deserialize<BalanceResponseModel>(getResult);
         }
         /// <summary>
         /// GET Check Balance Ledger: Returns all activity carried out from and to the Paystack Balance
@@ -48,7 +48,7 @@ namespace PayStackDotNetSDK.Methods.TransfersControls
         {
             var url = GetUrl("ledger");
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<BalanceLedgerResponseModel>(getResult);
+            return PaystackJson.Deserialize<BalanceLedgerResponseModel>(getResult);
         }
         /// <summary>
         /// POST Resend OTP for Transfer
@@ -60,14 +60,14 @@ namespace PayStackDotNetSDK.Methods.TransfersControls
         /// <returns></returns>
         public async Task<GeneralResponseModel> ResendOTPforTransfer(string transfer_code, string reason)
         {
-            string url = GetUrl("resend_otp");
+            string url = "transfer/resend_otp";
             var values = new Dictionary<string, string>
         {
            { "transfer_code", transfer_code },
            { "reason", reason },
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<GeneralResponseModel>(content);
+            return PaystackJson.Deserialize<GeneralResponseModel>(content);
         }
         /// <summary>
         /// POST Disable OTP requirement for Transfers
@@ -76,13 +76,13 @@ namespace PayStackDotNetSDK.Methods.TransfersControls
         /// <returns></returns>
         public async Task<GeneralResponseModel> DisableOTP()
         {
-            string url = GetUrl("disable_otp");
+            string url = "transfer/disable_otp";
             var values = new Dictionary<string, string>
         {
            { "", "" }
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<GeneralResponseModel>(content);
+            return PaystackJson.Deserialize<GeneralResponseModel>(content);
         }
         /// <summary>
         /// POST Finalize Disabling of OTP requirement for Transfers
@@ -91,13 +91,13 @@ namespace PayStackDotNetSDK.Methods.TransfersControls
         /// <returns></returns>
         public async Task<GeneralResponseModel> DisableOtpFinalize(string otp)
         {
-            string url = GetUrl("disable_otp_finalize");
+            string url = "transfer/disable_otp_finalize";
             var values = new Dictionary<string, string>
         {
            { "otp", otp }
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<GeneralResponseModel>(content);
+            return PaystackJson.Deserialize<GeneralResponseModel>(content);
         }
         /// <summary>
         /// POST Enable OTP requirement for Transfers
@@ -106,13 +106,13 @@ namespace PayStackDotNetSDK.Methods.TransfersControls
         /// <returns></returns>
         public async Task<GeneralResponseModel> EnableOTP()
         {
-            string url = GetUrl("enable_otp");
+            string url = "transfer/enable_otp";
             var values = new Dictionary<string, string>
         {
            { "", "" }
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<GeneralResponseModel>(content);
+            return PaystackJson.Deserialize<GeneralResponseModel>(content);
         }
     }
 }

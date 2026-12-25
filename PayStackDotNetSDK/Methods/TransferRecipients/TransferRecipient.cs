@@ -19,7 +19,7 @@ namespace PayStackDotNetSDK.Methods.TransferRecipients
         }
         static String GetContent(Dictionary<string, string> values)
         {
-            return JsonConvert.SerializeObject(values);
+            return PaystackJson.Serialize(values);
         }
         static string GetUrl(String url)
         {
@@ -51,7 +51,7 @@ namespace PayStackDotNetSDK.Methods.TransferRecipients
            { "account_number", $"{account_number}" }
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<TransferRecipientModel>(content);
+            return PaystackJson.Deserialize<TransferRecipientModel>(content);
         }
         /// <summary>
         /// POST Create Transfer Recipient with more details
@@ -61,8 +61,8 @@ namespace PayStackDotNetSDK.Methods.TransferRecipients
         public async Task<TransferRecipientModel> CreateTransferRecipient(TransferRecipientRequestModel recipientRequestModel)
         {
             string url = GetUrl();
-            var content = await BaseClient.PostEntities(url, JsonConvert.SerializeObject(recipientRequestModel), this._secretKey);
-            return JsonConvert.DeserializeObject<TransferRecipientModel>(content);
+            var content = await BaseClient.PostEntities(url, PaystackJson.Serialize(recipientRequestModel), this._secretKey);
+            return PaystackJson.Deserialize<TransferRecipientModel>(content);
         }
         /// <summary>
         /// GET List Transfer Recipients
@@ -72,7 +72,7 @@ namespace PayStackDotNetSDK.Methods.TransferRecipients
         {
             var url = GetUrl();
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<TransferRecipientListModel>(getResult);
+            return PaystackJson.Deserialize<TransferRecipientListModel>(getResult);
         }
         /// <summary>
         /// GET List Transfer Recipients with filters
@@ -82,12 +82,9 @@ namespace PayStackDotNetSDK.Methods.TransferRecipients
         public async Task<TransferRecipientListModel> ListTransferRecipients(TransferRecipientListRequestModel requestModel)
         {
             var url = GetUrl("?");
-            var properties = from p in requestModel.GetType().GetProperties()
-                             where p.GetValue(requestModel, null) != null
-                             select p.Name + "=" + HttpUtility.UrlEncode(p.GetValue(requestModel, null).ToString());
-            string queryString = url + String.Join("&", properties.ToArray());
+            string queryString = url + PaystackJson.Query(requestModel);
             var getResult = await BaseClient.GetEntities(queryString, this._secretKey);
-            return JsonConvert.DeserializeObject<TransferRecipientListModel>(getResult);
+            return PaystackJson.Deserialize<TransferRecipientListModel>(getResult);
         }
 
     }

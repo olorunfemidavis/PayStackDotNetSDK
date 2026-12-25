@@ -19,7 +19,7 @@ namespace PayStackDotNetSDK.Methods.Refunds
         }
         static String GetContent(Dictionary<string, string> values)
         {
-            return JsonConvert.SerializeObject(values);
+            return PaystackJson.Serialize(values);
         }
         static string GetUrl(String url)
         {
@@ -45,7 +45,7 @@ namespace PayStackDotNetSDK.Methods.Refunds
            { "transaction", transaction }
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<CreateRefundResponseModel>(content);
+            return PaystackJson.Deserialize<CreateRefundResponseModel>(content);
         }
         /// <summary>
         /// POST Create Refund
@@ -56,8 +56,8 @@ namespace PayStackDotNetSDK.Methods.Refunds
         public async Task<CreateRefundResponseModel> CreateRefund(CreateRefundRequestModel transactionRequest)
         {
             string url = GetUrl();
-            var content = await BaseClient.PostEntities(url, JsonConvert.SerializeObject(transactionRequest), this._secretKey);
-            return JsonConvert.DeserializeObject<CreateRefundResponseModel>(content);
+            var content = await BaseClient.PostEntities(url, PaystackJson.Serialize(transactionRequest), this._secretKey);
+            return PaystackJson.Deserialize<CreateRefundResponseModel>(content);
         }
         /// <summary>
         /// GET List Refunds
@@ -67,7 +67,7 @@ namespace PayStackDotNetSDK.Methods.Refunds
         {
             var url = GetUrl();
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<ListRefundResponseModel>(getResult);
+            return PaystackJson.Deserialize<ListRefundResponseModel>(getResult);
         }
         /// <summary>
         /// GET List Refunds
@@ -77,12 +77,9 @@ namespace PayStackDotNetSDK.Methods.Refunds
         public async Task<ListRefundResponseModel> ListRefund(ListRefundRequestModel requestModel)
         {
             var url = GetUrl("?");
-            var properties = from p in requestModel.GetType().GetProperties()
-                             where p.GetValue(requestModel, null) != null
-                             select p.Name + "=" + HttpUtility.UrlEncode(p.GetValue(requestModel, null).ToString());
-            string queryString = url + String.Join("&", properties.ToArray());
+            string queryString = url + PaystackJson.Query(requestModel);
             var getResult = await BaseClient.GetEntities(queryString, this._secretKey);
-            return JsonConvert.DeserializeObject<ListRefundResponseModel>(getResult);
+            return PaystackJson.Deserialize<ListRefundResponseModel>(getResult);
         }
         /// <summary>
         /// GET Fetch Refund
@@ -94,7 +91,7 @@ namespace PayStackDotNetSDK.Methods.Refunds
         {
             var url = GetUrl(id);
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<FetchRefundResponseModel>(getResult);
+            return PaystackJson.Deserialize<FetchRefundResponseModel>(getResult);
         }
     }
 }

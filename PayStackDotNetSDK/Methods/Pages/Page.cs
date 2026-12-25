@@ -19,7 +19,7 @@ namespace PayStackDotNetSDK.Methods.Pages
         }
         static String GetContent(Dictionary<string, string> values)
         {
-            return JsonConvert.SerializeObject(values);
+            return PaystackJson.Serialize(values);
         }
         static string GetUrl(String url)
         {
@@ -39,7 +39,7 @@ namespace PayStackDotNetSDK.Methods.Pages
            { "name", name }
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<PageResponseModel>(content);
+            return PaystackJson.Deserialize<PageResponseModel>(content);
         }
         /// <summary>
         /// CreatePage
@@ -49,8 +49,8 @@ namespace PayStackDotNetSDK.Methods.Pages
         public async Task<PageResponseModel> CreatePage(PageRequestModel pageRequest)
         {
             string url = GetUrl();
-            var content = await BaseClient.PostEntities(url, JsonConvert.SerializeObject(pageRequest), this._secretKey);
-            return JsonConvert.DeserializeObject<PageResponseModel>(content);
+            var content = await BaseClient.PostEntities(url, PaystackJson.Serialize(pageRequest), this._secretKey);
+            return PaystackJson.Deserialize<PageResponseModel>(content);
         }
         /// <summary>
         /// List Pages
@@ -60,7 +60,7 @@ namespace PayStackDotNetSDK.Methods.Pages
         {
             var url = GetUrl();
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<PageListModel>(getResult);
+            return PaystackJson.Deserialize<PageListModel>(getResult);
         }
         /// <summary>
         /// List Pages with Query Params
@@ -70,32 +70,29 @@ namespace PayStackDotNetSDK.Methods.Pages
         public async Task<PageListModel> ListPages(PageListRequestModel requestModel)
         {
             var url = GetUrl("?");
-            var properties = from p in requestModel.GetType().GetProperties()
-                             where p.GetValue(requestModel, null) != null
-                             select p.Name + "=" + HttpUtility.UrlEncode(p.GetValue(requestModel, null).ToString());
-            string queryString = url + String.Join("&", properties.ToArray());
+            string queryString = url + PaystackJson.Query(requestModel);
             var getResult = await BaseClient.GetEntities(queryString, this._secretKey);
-            return JsonConvert.DeserializeObject<PageListModel>(getResult);
+            return PaystackJson.Deserialize<PageListModel>(getResult);
         }
 
         public async Task<FetchPageModel> FetchPages(string id_or_plan_code)
         {
             var url = GetUrl(id_or_plan_code);
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<FetchPageModel>(getResult);
+            return PaystackJson.Deserialize<FetchPageModel>(getResult);
         }
         public async Task<PageResponseModel> UpdatePage(string id_or_plan_code, string name, string description, int amount, bool active)
         {
             string url = GetUrl(id_or_plan_code);
-            var values = new Dictionary<string, string>
+            var values = new Dictionary<string, object>
         {
            { "name", name },
            { "description", description },
-           { "amount", $"{amount}" },
-           { "active", $"{active}" }
+           { "amount", amount },
+           { "active", active }
         };
-            var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<PageResponseModel>(content);
+            var content = await BaseClient.PutEntities(url, PaystackJson.Serialize(values), this._secretKey);
+            return PaystackJson.Deserialize<PageResponseModel>(content);
         }
 
         /// <summary>
@@ -106,9 +103,9 @@ namespace PayStackDotNetSDK.Methods.Pages
         /// <returns></returns>
         public async Task<FetchPageModel> CheckSlug(string slug_url)
         {
-            var url = GetUrl(slug_url);
+            var url = GetUrl($"check_slug_availability/{slug_url}");
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<FetchPageModel>(getResult);
+            return PaystackJson.Deserialize<FetchPageModel>(getResult);
 
         }
     }

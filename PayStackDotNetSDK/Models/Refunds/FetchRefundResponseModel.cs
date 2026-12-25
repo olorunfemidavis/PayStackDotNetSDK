@@ -11,7 +11,7 @@ namespace PayStackDotNetSDK.Models.Refunds
     public class RefundData
     {
         public int integration { get; set; }
-        public int transaction { get; set; }
+        public long transaction { get; set; }
         public int dispute { get; set; }
         public object settlement { get; set; }
         public string domain { get; set; }

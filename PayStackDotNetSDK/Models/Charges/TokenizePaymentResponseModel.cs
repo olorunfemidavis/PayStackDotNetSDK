@@ -33,6 +33,17 @@
         public bool reusable { get; set; }
         public string signature { get; set; }
         public Customer customer { get; set; }
+
+        // ChargePayment returns these. TokenizePayment returns the flat card fields above.
+        public long id { get; set; }
+        public string status { get; set; }
+        public string reference { get; set; }
+        public long amount { get; set; }
+        public string currency { get; set; }
+        public string message { get; set; }
+        public string gateway_response { get; set; }
+        public string display_text { get; set; }
+        public Authorization authorization { get; set; }
     }
 
   

@@ -20,7 +20,7 @@ namespace PayStackDotNetSDK.Methods.Transactions
         }
         static String GetContent(Dictionary<string, string> values)
         {
-            return JsonConvert.SerializeObject(values);
+            return PaystackJson.Serialize(values);
         }
         static string GetUrl(String url)
         {
@@ -48,21 +48,21 @@ namespace PayStackDotNetSDK.Methods.Transactions
            { "amount", $"{amount}" },
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<PaymentInitalizationResponseModel>(content);
+            return PaystackJson.Deserialize<PaymentInitalizationResponseModel>(content);
         }
 
         public async Task<PaymentInitalizationResponseModel> InitializeTransaction(TransactionRequestModel transactionRequest)
         {
             string url = GetUrl("initialize");
-            var content = await BaseClient.PostEntities(url, JsonConvert.SerializeObject(transactionRequest), this._secretKey);
-            return JsonConvert.DeserializeObject<PaymentInitalizationResponseModel>(content);
+            var content = await BaseClient.PostEntities(url, PaystackJson.Serialize(transactionRequest), this._secretKey);
+            return PaystackJson.Deserialize<PaymentInitalizationResponseModel>(content);
         }
 
         public async Task<TransactionResponseModel> VerifyTransaction(string reference)
         {
             var url = GetUrl($"verify/{reference}");
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<TransactionResponseModel>(getResult);
+            return PaystackJson.Deserialize<TransactionResponseModel>(getResult);
         }
 
 
@@ -70,24 +70,26 @@ namespace PayStackDotNetSDK.Methods.Transactions
         {
             var url = GetUrl();
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<TransactionListResponseModel>(getResult);
+            return PaystackJson.Deserialize<TransactionListResponseModel>(getResult);
         }
         public async Task<TransactionListResponseModel> ListTransactions(TransactionListRequestModel requestModel)
         {
             var url = GetUrl("?");
-            var properties = from p in requestModel.GetType().GetProperties()
-                             where p.GetValue(requestModel, null) != null
-                             select p.Name + "=" + HttpUtility.UrlEncode(p.GetValue(requestModel, null).ToString());
-            string queryString = url + String.Join("&", properties.ToArray());
+            string queryString = url + PaystackJson.Query(requestModel);
             var getResult = await BaseClient.GetEntities(queryString, this._secretKey);
-            return JsonConvert.DeserializeObject<TransactionListResponseModel>(getResult);
+            return PaystackJson.Deserialize<TransactionListResponseModel>(getResult);
         }
 
-        public async Task<TransactionResponseModel> FetchTransaction(int id)
+        public async Task<TransactionResponseModel> FetchTransaction(int id) => await FetchTransaction((long)id);
+
+        /// <summary>
+        /// Fetch a transaction. Current transaction ids are too large for an int.
+        /// </summary>
+        public async Task<TransactionResponseModel> FetchTransaction(long id)
         {
             var url = GetUrl($"{id}");
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<TransactionResponseModel>(getResult);
+            return PaystackJson.Deserialize<TransactionResponseModel>(getResult);
         }
 
         public async Task<TransactionResponseModel> ChargeAuthorization(string authorization_code, string email, int amount)
@@ -100,13 +102,13 @@ namespace PayStackDotNetSDK.Methods.Transactions
             { "email", email },
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<TransactionResponseModel>(content);
+            return PaystackJson.Deserialize<TransactionResponseModel>(content);
         }
         public async Task<TransactionResponseModel> ChargeAuthorization(TransactionRequestModel transactionRequest)
         {
             string url = GetUrl("charge_authorization");
-            var content = await BaseClient.PostEntities(url, JsonConvert.SerializeObject(transactionRequest), this._secretKey);
-            return JsonConvert.DeserializeObject<TransactionResponseModel>(content);
+            var content = await BaseClient.PostEntities(url, PaystackJson.Serialize(transactionRequest), this._secretKey);
+            return PaystackJson.Deserialize<TransactionResponseModel>(content);
         }
 
 
@@ -120,7 +122,7 @@ namespace PayStackDotNetSDK.Methods.Transactions
         {
             var url = GetUrl($"timeline/{referenceOrID}");
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<TransactionResponseModel>(getResult);
+            return PaystackJson.Deserialize<TransactionResponseModel>(getResult);
         }
 
         /// <summary>
@@ -131,34 +133,28 @@ namespace PayStackDotNetSDK.Methods.Transactions
         {
             var url = GetUrl("totals");
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<TransactionTotalModel>(getResult);
+            return PaystackJson.Deserialize<TransactionTotalModel>(getResult);
         }
         public async Task<TransactionTotalModel> TransactionTotals(TransactionTotalsRequestModel requestModel)
         {
             var url = GetUrl("totals?");
-            var properties = from p in requestModel.GetType().GetProperties()
-                             where p.GetValue(requestModel, null) != null
-                             select p.Name + "=" + HttpUtility.UrlEncode(p.GetValue(requestModel, null).ToString());
-            string queryString = url + String.Join("&", properties.ToArray());
+            string queryString = url + PaystackJson.Query(requestModel);
             var getResult = await BaseClient.GetEntities(queryString, this._secretKey);
-            return JsonConvert.DeserializeObject<TransactionTotalModel>(getResult);
+            return PaystackJson.Deserialize<TransactionTotalModel>(getResult);
         }
 
         public async Task<ExportResponseModel> ExportTransactions()
         {
             var url = GetUrl("export");
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<ExportResponseModel>(getResult);
+            return PaystackJson.Deserialize<ExportResponseModel>(getResult);
         }
         public async Task<ExportResponseModel> ExportTransactions(ExportRequestModel exportRequest)
         {
             var url = GetUrl("export?");
-            var properties = from p in exportRequest.GetType().GetProperties()
-                             where p.GetValue(exportRequest, null) != null
-                             select p.Name + "=" + HttpUtility.UrlEncode(p.GetValue(exportRequest, null).ToString());
-            string queryString = url + String.Join("&", properties.ToArray());
+            string queryString = url + PaystackJson.Query(exportRequest);
             var getResult = await BaseClient.GetEntities(queryString, this._secretKey);
-            return JsonConvert.DeserializeObject<ExportResponseModel>(getResult);
+            return PaystackJson.Deserialize<ExportResponseModel>(getResult);
         }
         public async Task<RequestReAuthorizationResponseModel> RequestReAuthorization(string authorization_code, string email, int amount)
         {
@@ -170,13 +166,13 @@ namespace PayStackDotNetSDK.Methods.Transactions
             { "email", email },
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<RequestReAuthorizationResponseModel>(content);
+            return PaystackJson.Deserialize<RequestReAuthorizationResponseModel>(content);
         }
         public async Task<RequestReAuthorizationResponseModel> RequestReAuthorization(RequestReAuthorizationRequestModel requestModel)
         {
             string url = GetUrl("request_reauthorization");
-            var content = await BaseClient.PostEntities(url, JsonConvert.SerializeObject(requestModel), this._secretKey);
-            return JsonConvert.DeserializeObject<RequestReAuthorizationResponseModel>(content);
+            var content = await BaseClient.PostEntities(url, PaystackJson.Serialize(requestModel), this._secretKey);
+            return PaystackJson.Deserialize<RequestReAuthorizationResponseModel>(content);
         }
 
         public async Task<TransactionResponseModel> CheckAuthorization(string authorization_code, string email, int amount)
@@ -189,7 +185,7 @@ namespace PayStackDotNetSDK.Methods.Transactions
             { "email", email },
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<TransactionResponseModel>(content);
+            return PaystackJson.Deserialize<TransactionResponseModel>(content);
         }
         public async Task<TransactionResponseModel> CheckAuthorization(string authorization_code, string email, int amount, string currency)
         {
@@ -202,7 +198,7 @@ namespace PayStackDotNetSDK.Methods.Transactions
             { "currency", currency },
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<TransactionResponseModel>(content);
+            return PaystackJson.Deserialize<TransactionResponseModel>(content);
         }
 
     }

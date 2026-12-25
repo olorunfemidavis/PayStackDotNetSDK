@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using PayStackDotNetSDK.Helpers;
+using System;
 using System.Collections.Generic;
 
 namespace PayStackDotNetSDK.Models.Transactions
@@ -10,8 +12,16 @@ namespace PayStackDotNetSDK.Models.Transactions
         public Data data { get; set; }
     }
 
+    [JsonConverter(typeof(MetadataConverter))]
     public class Metadata
     {
+        /// <summary>
+        /// Any other metadata, sent to and read from Paystack as top level keys.
+        /// </summary>
+        [JsonExtensionData]
+        public Dictionary<string, object> extra { get; set; }
+
+        public List<CustomField> custom_fields { get; set; }
         public string referrer { get; set; }
     }
 
@@ -100,6 +110,12 @@ namespace PayStackDotNetSDK.Models.Transactions
         public object fees { get; set; }
         public Authorization authorization { get; set; }
         public Customer customer { get; set; }
+
+        // Only TransactionTimeline fills these.
+        public int time_spent { get; set; }
+        public int attempts { get; set; }
+        public int errors { get; set; }
+        public List<History> history { get; set; }
     }
     
     public class Subaccount
