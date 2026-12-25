@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using System.Net.Http;
+using Newtonsoft.Json;
 using PayStackDotNetSDK.Helpers;
 using PayStackDotNetSDK.Interfaces;
 using PayStackDotNetSDK.Models;
@@ -119,5 +120,10 @@ namespace PayStackDotNetSDK.Methods.Transfers
             var content = await BaseClient.PostEntities(url, PaystackJson.Serialize(values), this._secretKey);
             return PaystackJson.Deserialize<GeneralResponseModel>(content);
         }
+
+        /// <summary>
+        /// Check a transfer by the reference you sent with it.
+        /// </summary>
+        public Task<PaystackResponse<VerifiedTransfer>> VerifyTransfer(string reference) => PaystackApi.Send<VerifiedTransfer>(_secretKey, HttpMethod.Get, $"transfer/verify/{PaystackApi.Path(reference)}");
     }
 }

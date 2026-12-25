@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using System.Net.Http;
+using Newtonsoft.Json;
 using PayStackDotNetSDK.Helpers;
 using PayStackDotNetSDK.Interfaces;
 using PayStackDotNetSDK.Models;
@@ -201,6 +202,9 @@ namespace PayStackDotNetSDK.Methods.Transactions
             return PaystackJson.Deserialize<TransactionResponseModel>(content);
         }
 
+        /// <summary>
+        /// Charge as much as you can from a customer's saved card, for when the full amount may not be there.
+        /// </summary>
+        public Task<PaystackResponse<PartialDebit>> PartialDebit(PartialDebitRequest request) => PaystackApi.Send<PartialDebit>(_secretKey, HttpMethod.Post, "transaction/partial_debit", request);
     }
-
 }

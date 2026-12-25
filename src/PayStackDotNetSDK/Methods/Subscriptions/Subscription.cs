@@ -1,4 +1,6 @@
-﻿using Newtonsoft.Json;
+﻿using System.Net.Http;
+using PayStackDotNetSDK.Models;
+using Newtonsoft.Json;
 using PayStackDotNetSDK.Helpers;
 using PayStackDotNetSDK.Interfaces;
 using PayStackDotNetSDK.Models.Subscription;
@@ -129,5 +131,15 @@ namespace PayStackDotNetSDK.Methods.Subscription
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
             return PaystackJson.Deserialize<SubscriptionFetchModel>(getResult);
         }
+
+        /// <summary>
+        /// Get a link where the customer can change the card on their subscription.
+        /// </summary>
+        public Task<PaystackResponse<SubscriptionLink>> GenerateUpdateLink(string subscription_code) => PaystackApi.Send<SubscriptionLink>(_secretKey, HttpMethod.Get, $"subscription/{PaystackApi.Path(subscription_code)}/manage/link");
+
+        /// <summary>
+        /// Email the customer a link where they can change the card on their subscription.
+        /// </summary>
+        public Task<PaystackResponse<object>> SendUpdateLink(string subscription_code) => PaystackApi.Send<object>(_secretKey, HttpMethod.Post, $"subscription/{PaystackApi.Path(subscription_code)}/manage/email");
     }
 }

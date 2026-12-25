@@ -53,8 +53,13 @@ namespace PayStackDotNetSDK.Models.Transactions
         public string firstName { get; set; } = null;
         public string lastName { get; set; } = null;
         public bool makeReferenceUnique { get; set; } = false;
-
+        /// <summary>
+        /// The code of a split made with PaystackSplit, such as SPL_xxx.
+        /// </summary>
+        public string split_code { get; set; }
+        /// <summary>
+        /// A split for this payment only.
+        /// </summary>
+        public Splits.SplitRequest split { get; set; }
     }
-  
-
 }

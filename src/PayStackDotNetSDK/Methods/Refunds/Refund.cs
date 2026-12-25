@@ -1,4 +1,6 @@
-﻿using System;
+﻿using System.Net.Http;
+using PayStackDotNetSDK.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -93,5 +95,10 @@ namespace PayStackDotNetSDK.Methods.Refunds
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
             return PaystackJson.Deserialize<FetchRefundResponseModel>(getResult);
         }
+
+        /// <summary>
+        /// Try a refund with status needs-attention again, paying it to the customer's bank account.
+        /// </summary>
+        public Task<PaystackResponse<RetriedRefund>> RetryRefund(string id, RefundAccountDetails refund_account_details) => PaystackApi.Send<RetriedRefund>(_secretKey, HttpMethod.Post, $"refund/retry_with_customer_details/{PaystackApi.Path(id)}", new { refund_account_details });
     }
 }
