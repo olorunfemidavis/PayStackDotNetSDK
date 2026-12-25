@@ -87,7 +87,7 @@ namespace PayStackDotNetSDK.Tests
             await Check("GET /order?perPage=2", () => orders.ListOrders(new OrderListRequest { perPage = 2 }));
             await Check("GET /order/1", () => orders.FetchOrder(1));
             await Check("GET /order/product/1", () => orders.ListProductOrders(1));
-            await Check("GET /order/ORD_1/validate", () => orders.ValidateOrder("ORD_1"));
+            await Check("GET /order/code/validate", () => orders.ValidateOrder("code"));
         }
 
         [Theory]

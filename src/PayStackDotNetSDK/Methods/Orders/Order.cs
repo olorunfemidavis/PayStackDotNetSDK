@@ -23,8 +23,8 @@ namespace PayStackDotNetSDK.Methods.Orders
         public Task<PaystackResponse<List<ProductOrder>>> ListProductOrders(long product_id) => Get<List<ProductOrder>>($"order/product/{product_id}");
 
         /// <summary>
-        /// Check an order that someone else will pay for.
+        /// Check an order that someone else will pay for, using data.pay_for_me_code from CreateOrder.
         /// </summary>
-        public Task<PaystackResponse<Order>> ValidateOrder(string order_code) => Get<Order>($"order/{Path(order_code)}/validate");
+        public Task<PaystackResponse<Order>> ValidateOrder(string pay_for_me_code) => Get<Order>($"order/{Path(pay_for_me_code)}/validate");
     }
 }

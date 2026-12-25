@@ -15,6 +15,6 @@ namespace PayStackDotNetSDK.Interfaces
 
         Task<PaystackResponse<List<ProductOrder>>> ListProductOrders(long product_id);
 
-        Task<PaystackResponse<Order>> ValidateOrder(string order_code);
+        Task<PaystackResponse<Order>> ValidateOrder(string pay_for_me_code);
     }
 }
