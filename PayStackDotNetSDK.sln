@@ -7,7 +7,6 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PayStackDotNetSDK", "src\Pa
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8D5266AE-2A13-42FB-A798-95D35039F326}"
 	ProjectSection(SolutionItems) = preProject
-		..\..\..\Desktop\Delete\Monapay.Net\LICENSE = ..\..\..\Desktop\Delete\Monapay.Net\LICENSE
 		README.md = README.md
 		LICENSE = LICENSE
 	EndProjectSection
