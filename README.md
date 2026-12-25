@@ -209,15 +209,22 @@ Create the class with your key, then call its methods. Every method is async and
 | Webhook endpoints | `PaystackWebhookEndpoint` | `PayStackDotNetSDK.Methods.Webhooks` |
 | Webhook events and resends | `PaystackWebhookEvent` | `PayStackDotNetSDK.Methods.Webhooks` |
 | Countries and states | `PaystackMiscellaneous` | `PayStackDotNetSDK.Methods.Miscellaneous` |
+| Terminals | `PaystackTerminal` | `PayStackDotNetSDK.Methods.Terminals` |
+| Virtual terminals | `PaystackVirtualTerminal` | `PayStackDotNetSDK.Methods.VirtualTerminals` |
+| Products | `PaystackProduct` | `PayStackDotNetSDK.Methods.Products` |
+| Storefronts | `PaystackStorefront` | `PayStackDotNetSDK.Methods.Storefronts` |
+| Orders | `PaystackOrder` | `PayStackDotNetSDK.Methods.Orders` |
+| Apple Pay domains | `PaystackApplePay` | `PayStackDotNetSDK.Methods.ApplePay` |
 | Webhook checks | `PaystackWebhook` | `PayStackDotNetSDK.Helpers` |
 
-Not covered yet: terminals, virtual terminals, products, storefronts, orders and Apple Pay domains.
+Some features need approval from Paystack or work only in some countries. When yours is not allowed, `status` is false and `message` says why.
 
 The [Paystack API reference](https://paystack.com/docs/api/) explains every field.
 
 ## Good to know
 
 - Amounts are `int` in most models, so a single value above 2,147,483,647 kobo (about ₦21.4 million) cannot be read.
+- `PublishStorefront` changes your live account, even when you use a test key.
 - `CheckAuthorization` no longer works, because Paystack removed that feature.
 - Fetch a customer by email or customer code. Paystack no longer accepts the numeric id.
 
