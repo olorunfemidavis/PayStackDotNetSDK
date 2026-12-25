@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-namespace Tester.Web.Helpers
+namespace WebFormsSample.Helpers
 {
     public class Credential
     {

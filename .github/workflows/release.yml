@@ -30,8 +30,8 @@ jobs:
             exit 1
           fi
           echo "VERSION=$version" >> "$GITHUB_ENV"
-      - run: dotnet test PayStackDotNetSDK.Tests -c Release --filter "Category!=Live"
-      - run: dotnet pack PayStackDotNetSDK -c Release -p:GeneratePackageOnBuild=false -p:Version="$VERSION" -o packages-out
+      - run: dotnet test tests/PayStackDotNetSDK.Tests -c Release --filter "Category!=Live"
+      - run: dotnet pack src/PayStackDotNetSDK -c Release -p:GeneratePackageOnBuild=false -p:Version="$VERSION" -o packages-out
       - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
         id: login
         with:

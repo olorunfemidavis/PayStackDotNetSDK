@@ -6,7 +6,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\PayStackDotNetSDK\PayStackDotNetSDK.csproj" />
+    <ProjectReference Include="..\..\src\PayStackDotNetSDK\PayStackDotNetSDK.csproj" />
   </ItemGroup>
 
 </Project>

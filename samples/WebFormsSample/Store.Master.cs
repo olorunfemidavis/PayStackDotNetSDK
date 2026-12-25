@@ -5,7 +5,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace Tester.Web
+namespace WebFormsSample
 {
     public partial class Store : System.Web.UI.MasterPage
     {

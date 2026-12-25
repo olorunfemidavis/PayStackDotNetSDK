@@ -166,17 +166,30 @@ The [Paystack API reference](https://paystack.com/docs/api/) explains every fiel
 - `CheckAuthorization` no longer works, because Paystack removed that feature.
 - Fetch a customer by email or customer code. Paystack no longer accepts the numeric id.
 
+## Repository layout
+
+| Folder | What is in it |
+|---|---|
+| `src/PayStackDotNetSDK` | The library |
+| `tests/PayStackDotNetSDK.Tests` | Offline and live tests |
+| `samples/ConsoleSample` | Small command line sample on .NET 11 |
+| `samples/WebFormsSample` | ASP.NET Web Forms sample on .NET Framework 4.8 |
+
 ## Build and test
 
-You need the .NET 11 SDK. `Tester.Web` also needs Visual Studio on Windows.
+You need the .NET 11 SDK. `WebFormsSample` also needs Visual Studio on Windows.
 
 ```
-dotnet test PayStackDotNetSDK.Tests --filter "Category!=Live"
+dotnet test tests/PayStackDotNetSDK.Tests --filter "Category!=Live"
 ```
 
 To also run the live tests, set the `paystack_test` environment variable to your `sk_test_` key and leave out the filter. They create test customers, plans, charges and refunds in that account. Live keys are refused.
 
-`Tester.Console`, `ConsoleApp1` and `Tester.Web` are small sample apps. They read the same `paystack_test` variable.
+The samples read the same variable:
+
+```
+dotnet run --project samples/ConsoleSample -- banks
+```
 
 ## Help
 
@@ -186,4 +199,4 @@ Found a problem or need something that is missing? [Open an issue](https://githu
 
 By [Olorunfemi Davis](https://github.com/olorunfemidavis). Some parts came from [Paystack.Net.SDK](https://github.com/developerslearnit/Paystack.Net.SDK) by Mark Adesina.
 
-MIT License.
+[MIT License](LICENSE).

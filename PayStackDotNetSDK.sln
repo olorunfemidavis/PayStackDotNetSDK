@@ -3,22 +3,20 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 15
 VisualStudioVersion = 15.0.27703.2000
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PayStackDotNetSDK", "PayStackDotNetSDK\PayStackDotNetSDK.csproj", "{BA52829E-D8D3-47F6-B1F8-07582AE28A62}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PayStackDotNetSDK", "src\PayStackDotNetSDK\PayStackDotNetSDK.csproj", "{BA52829E-D8D3-47F6-B1F8-07582AE28A62}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8D5266AE-2A13-42FB-A798-95D35039F326}"
 	ProjectSection(SolutionItems) = preProject
 		..\..\..\Desktop\Delete\Monapay.Net\LICENSE = ..\..\..\Desktop\Delete\Monapay.Net\LICENSE
 		README.md = README.md
-		READMESHORT.md = READMESHORT.md
+		LICENSE = LICENSE
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tester.Console", "Tester.Console\Tester.Console.csproj", "{AD1C115C-81CD-47DC-A00A-254D3C0BC50C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleSample", "samples\ConsoleSample\ConsoleSample.csproj", "{AD1C115C-81CD-47DC-A00A-254D3C0BC50C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tester.Web", "Tester.Web\Tester.Web.csproj", "{7350CA94-174B-4A46-9233-F0FE35899CBD}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebFormsSample", "samples\WebFormsSample\WebFormsSample.csproj", "{7350CA94-174B-4A46-9233-F0FE35899CBD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApp1", "ConsoleApp1\ConsoleApp1.csproj", "{679344EB-BD1B-4302-B002-0A3F6FD792C6}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayStackDotNetSDK.Tests", "PayStackDotNetSDK.Tests\PayStackDotNetSDK.Tests.csproj", "{D6734D4B-86E9-4C13-9C14-3699CF5E1664}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayStackDotNetSDK.Tests", "tests\PayStackDotNetSDK.Tests\PayStackDotNetSDK.Tests.csproj", "{D6734D4B-86E9-4C13-9C14-3699CF5E1664}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -66,18 +64,6 @@ Global
 		{7350CA94-174B-4A46-9233-F0FE35899CBD}.Release|x64.Build.0 = Release|Any CPU
 		{7350CA94-174B-4A46-9233-F0FE35899CBD}.Release|x86.ActiveCfg = Release|Any CPU
 		{7350CA94-174B-4A46-9233-F0FE35899CBD}.Release|x86.Build.0 = Release|Any CPU
-		{679344EB-BD1B-4302-B002-0A3F6FD792C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{679344EB-BD1B-4302-B002-0A3F6FD792C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{679344EB-BD1B-4302-B002-0A3F6FD792C6}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{679344EB-BD1B-4302-B002-0A3F6FD792C6}.Debug|x64.Build.0 = Debug|Any CPU
-		{679344EB-BD1B-4302-B002-0A3F6FD792C6}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{679344EB-BD1B-4302-B002-0A3F6FD792C6}.Debug|x86.Build.0 = Debug|Any CPU
-		{679344EB-BD1B-4302-B002-0A3F6FD792C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{679344EB-BD1B-4302-B002-0A3F6FD792C6}.Release|Any CPU.Build.0 = Release|Any CPU
-		{679344EB-BD1B-4302-B002-0A3F6FD792C6}.Release|x64.ActiveCfg = Release|Any CPU
-		{679344EB-BD1B-4302-B002-0A3F6FD792C6}.Release|x64.Build.0 = Release|Any CPU
-		{679344EB-BD1B-4302-B002-0A3F6FD792C6}.Release|x86.ActiveCfg = Release|Any CPU
-		{679344EB-BD1B-4302-B002-0A3F6FD792C6}.Release|x86.Build.0 = Release|Any CPU
 		{D6734D4B-86E9-4C13-9C14-3699CF5E1664}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{D6734D4B-86E9-4C13-9C14-3699CF5E1664}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D6734D4B-86E9-4C13-9C14-3699CF5E1664}.Debug|x64.ActiveCfg = Debug|Any CPU
