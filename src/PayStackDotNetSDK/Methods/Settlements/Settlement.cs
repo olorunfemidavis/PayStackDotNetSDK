@@ -1,4 +1,6 @@
-﻿using System;
+﻿using System.Net.Http;
+using PayStackDotNetSDK.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -51,5 +53,6 @@ namespace PayStackDotNetSDK.Methods.Settlements
             return PaystackJson.Deserialize<SettlementResponseModel>(getResult);
         }
 
+        public Task<PaystackResponse<List<Models.Transactions.Data>>> ListSettlementTransactions(string settlement_id, GeneralListRequestModel request = null) => PaystackApi.Send<List<Models.Transactions.Data>>(_secretKey, HttpMethod.Get, $"settlement/{PaystackApi.Path(settlement_id)}/transactions", null, request);
     }
 }

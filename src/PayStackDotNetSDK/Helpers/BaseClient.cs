@@ -28,5 +28,12 @@ namespace PayStackDotNetSDK.Helpers
             var response = await client.PutAsync(urlLink, new StringContent(content, Encoding.UTF8, Constants.ContentTypeHeaderJson));
             return await response.Content.ReadAsStringAsync();
         }
+        internal static async Task<string> Send(HttpMethod method, string urlLink, string content, string secretKey)
+        {
+            var request = new HttpRequestMessage(method, urlLink);
+            if (content != null) request.Content = new StringContent(content, Encoding.UTF8, Constants.ContentTypeHeaderJson);
+            var response = await CreateClient(secretKey).SendAsync(request);
+            return await response.Content.ReadAsStringAsync();
+        }
     }
 }

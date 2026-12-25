@@ -137,5 +137,14 @@ namespace PayStackDotNetSDK.Methods.Charges
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
             return PaystackJson.Deserialize<PendingChargeResponseModel>(getResult);
         }
+
+        /// <summary>
+        /// Send the billing address when a charge asks for it with status send_address.
+        /// </summary>
+        public async Task<ChargesGeneralResponseModel> SubmitAddress(SubmitAddressRequest request)
+        {
+            var content = await BaseClient.PostEntities("charge/submit_address", PaystackJson.Serialize(request), this._secretKey);
+            return PaystackJson.Deserialize<ChargesGeneralResponseModel>(content);
+        }
     }
 }

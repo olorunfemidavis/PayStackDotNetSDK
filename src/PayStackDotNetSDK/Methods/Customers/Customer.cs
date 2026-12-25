@@ -1,3 +1,5 @@
+using System.Net.Http;
+using PayStackDotNetSDK.Models;
 using Newtonsoft.Json;
 using PayStackDotNetSDK.Helpers;
 using PayStackDotNetSDK.Interfaces;
@@ -139,5 +141,10 @@ namespace PayStackDotNetSDK.Methods.Customers
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
             return PaystackJson.Deserialize<CustomerCreationResponse>(content);
         }
+
+        /// <summary>
+        /// Check a customer's identity. The result arrives later as a customeridentification webhook.
+        /// </summary>
+        public Task<PaystackResponse<object>> ValidateCustomer(string customer_code, CustomerIdentificationRequest request) => PaystackApi.Send<object>(_secretKey, HttpMethod.Post, $"customer/{PaystackApi.Path(customer_code)}/identification", request);
     }
 }

@@ -1,4 +1,6 @@
-﻿using System;
+﻿using System.Net.Http;
+using PayStackDotNetSDK.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -87,5 +89,15 @@ namespace PayStackDotNetSDK.Methods.TransferRecipients
             return PaystackJson.Deserialize<TransferRecipientListModel>(getResult);
         }
 
+        /// <summary>
+        /// Create several recipients at once. Look in data.errors for the ones that failed.
+        /// </summary>
+        public Task<PaystackResponse<BulkRecipientResult>> CreateBulkTransferRecipients(IEnumerable<TransferRecipientRequestModel> batch) => PaystackApi.Send<BulkRecipientResult>(_secretKey, HttpMethod.Post, "transferrecipient/bulk", new { batch });
+
+        public Task<PaystackResponse<Recipient>> FetchTransferRecipient(string id_or_code) => PaystackApi.Send<Recipient>(_secretKey, HttpMethod.Get, GetUrl(PaystackApi.Path(id_or_code)));
+
+        public Task<PaystackResponse<object>> UpdateTransferRecipient(string id_or_code, string name, string email = null) => PaystackApi.Send<object>(_secretKey, HttpMethod.Put, GetUrl(PaystackApi.Path(id_or_code)), new { name, email });
+
+        public Task<PaystackResponse<object>> DeleteTransferRecipient(string id_or_code) => PaystackApi.Send<object>(_secretKey, HttpMethod.Delete, GetUrl(PaystackApi.Path(id_or_code)));
     }
 }

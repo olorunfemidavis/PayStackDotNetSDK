@@ -40,12 +40,54 @@ namespace PayStackDotNetSDK.Helpers
                 case int i when i == 0:
                 case DateTime unset when unset == default(DateTime):
                     return null;
+                case bool flag:
+                    return flag ? "true" : "false";
                 case DateTime date:
                     if (date.Kind == DateTimeKind.Local) date = date.ToUniversalTime();
                     return date.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
                 default:
                     return Convert.ToString(value, CultureInfo.InvariantCulture);
             }
+        }
+    }
+
+    /// <summary>
+    /// Reads a linked record that Paystack sends in full in some responses and as only its id in others.
+    /// </summary>
+    internal class IdOrObjectConverter : JsonConverter
+    {
+        public override bool CanConvert(Type objectType) => true;
+
+        public override bool CanWrite => false;
+
+        public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer) => throw new NotSupportedException();
+
+        public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
+        {
+            var token = JToken.Load(reader);
+            if (token.Type == JTokenType.Integer) token = new JObject { ["id"] = token };
+            if (!(token is JObject)) return null;
+            var result = Activator.CreateInstance(objectType);
+            using (var source = token.CreateReader()) serializer.Populate(source, result);
+            return result;
+        }
+    }
+
+    /// <summary>
+    /// Reads a webhook endpoint's events, which Paystack sends as a list or grouped by category.
+    /// </summary>
+    internal class EventNamesConverter : JsonConverter
+    {
+        public override bool CanConvert(Type objectType) => true;
+
+        public override bool CanWrite => false;
+
+        public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer) => throw new NotSupportedException();
+
+        public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
+        {
+            var token = JToken.Load(reader);
+            return token is JContainer all ? all.DescendantsAndSelf().Where(x => x.Type == JTokenType.String).Select(x => (string)x).ToList() : null;
         }
     }
 

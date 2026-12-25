@@ -1,4 +1,6 @@
-﻿using System;
+﻿using System.Net.Http;
+using PayStackDotNetSDK.Models;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
@@ -106,5 +108,10 @@ namespace PayStackDotNetSDK.Methods.Verifications
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
             return PaystackJson.Deserialize<ResolvePhoneNumberResponseModel>(content);
         }
+
+        /// <summary>
+        /// Check that a bank account belongs to a person or business. South Africa only.
+        /// </summary>
+        public Task<PaystackResponse<AccountValidation>> ValidateAccount(AccountValidationRequest request) => PaystackApi.Send<AccountValidation>(_secretKey, HttpMethod.Post, "bank/validate", request);
     }
 }
