@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Web.Script.Serialization;
+using Newtonsoft.Json;
 using PayStackDotNetSDK.Methods.TransferRecipients;
 using PayStackDotNetSDK.Models.TransferRecipients;
 
@@ -12,14 +12,14 @@ namespace ConsoleApp1
 {
     class Program
     {
-        // Set the "paystackkey" environment variable to your Paystack test secret key. Never put a key in this file.
-        private static readonly string Key = System.Environment.GetEnvironmentVariable("paystackkey");
+        // Set the "paystack_test" environment variable to your Paystack test secret key. Never put a key in this file.
+        private static readonly string Key = System.Environment.GetEnvironmentVariable("paystack_test");
 
         static void Main(string[] args)
         {
             if (string.IsNullOrWhiteSpace(Key))
             {
-                Console.WriteLine("Set the paystackkey environment variable first.");
+                Console.WriteLine("Set the paystack_test environment variable first.");
                 return;
             }
             // VerifyTransaction();
@@ -30,7 +30,7 @@ namespace ConsoleApp1
         {
             var paystackTransactionAPI = new PaystackTransaction(Key);
             var response = await paystackTransactionAPI.VerifyTransaction("reference");
-            var json = new JavaScriptSerializer().Serialize(response);
+            var json = JsonConvert.SerializeObject(response);
             Console.WriteLine(json);
         }
 
@@ -42,7 +42,7 @@ namespace ConsoleApp1
                   currency = "NGN"
             };
             var response = await transferRecipient.CreateTransferRecipient(requestModel);
-            var json = new JavaScriptSerializer().Serialize(response);
+            var json = JsonConvert.SerializeObject(response);
             Console.WriteLine(json);
         }
     }

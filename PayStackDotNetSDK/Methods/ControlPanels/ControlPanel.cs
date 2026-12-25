@@ -17,7 +17,7 @@ namespace PayStackDotNetSDK.Methods.ControlPanels
         }
         static String GetContent(Dictionary<string, string> values)
         {
-            return JsonConvert.SerializeObject(values);
+            return PaystackJson.Serialize(values);
         }
         static string GetUrl(String url)
         {
@@ -37,7 +37,7 @@ namespace PayStackDotNetSDK.Methods.ControlPanels
         {
             var url = GetUrl("payment_session_timeout");
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<PaymentSessionTimeoutResponseModel>(getResult);
+            return PaystackJson.Deserialize<PaymentSessionTimeoutResponseModel>(getResult);
         }
         /// <summary>
         /// PUT Update Payment Session Timeout
@@ -53,7 +53,7 @@ namespace PayStackDotNetSDK.Methods.ControlPanels
            { "timeout", $"{timeout}" }
         };
             var content = await BaseClient.PutEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<PaymentSessionTimeoutResponseModel>(content);
+            return PaystackJson.Deserialize<PaymentSessionTimeoutResponseModel>(content);
         }
     }
 }

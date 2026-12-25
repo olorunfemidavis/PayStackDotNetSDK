@@ -19,8 +19,8 @@ namespace PayStackDotNetSDK.Models.TransfersControls
         public int difference { get; set; }
         public string reason { get; set; }
         public string model_responsible { get; set; }
-        public int model_row { get; set; }
-        public int id { get; set; }
+        public long model_row { get; set; }
+        public long id { get; set; }
         public DateTime createdAt { get; set; }
         public DateTime updatedAt { get; set; }
     }

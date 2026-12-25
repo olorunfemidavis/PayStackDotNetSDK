@@ -20,7 +20,7 @@ namespace PayStackDotNetSDK.Methods.Subscription
         }
         static String GetContent(Dictionary<string, string> values)
         {
-            return JsonConvert.SerializeObject(values);
+            return PaystackJson.Serialize(values);
         }
         static string GetUrl(String url)
         {
@@ -50,7 +50,7 @@ namespace PayStackDotNetSDK.Methods.Subscription
            { "plan", planCode },
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<SubscriptionModel>(content);
+            return PaystackJson.Deserialize<SubscriptionModel>(content);
         }
         /// <summary>
         /// If customer has multiple authorizations, you can set the desired authorization you wish to use for this subscription here. If this is not supplied, the customer's most recent authorization would be used
@@ -73,24 +73,21 @@ namespace PayStackDotNetSDK.Methods.Subscription
            { "start_date", start_date },
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<SubscriptionModel>(content);
+            return PaystackJson.Deserialize<SubscriptionModel>(content);
 
         }
-        public async Task<SubscriptionModel> ListSubscription()
+        public async Task<SubscriptionListModel> ListSubscription()
         {
             var url = GetUrl();
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<SubscriptionModel>(getResult);
+            return PaystackJson.Deserialize<SubscriptionListModel>(getResult);
         }
-        public async Task<SubscriptionModel> ListSubscription(SubscriptionListRequestModel requestModel)
+        public async Task<SubscriptionListModel> ListSubscription(SubscriptionListRequestModel requestModel)
         {
             var url = GetUrl("?");
-            var properties = from p in requestModel.GetType().GetProperties()
-                             where p.GetValue(requestModel, null) != null
-                             select p.Name + "=" + HttpUtility.UrlEncode(p.GetValue(requestModel, null).ToString());
-            string queryString = url + String.Join("&", properties.ToArray());
+            string queryString = url + PaystackJson.Query(requestModel);
             var getResult = await BaseClient.GetEntities(queryString, this._secretKey);
-            return JsonConvert.DeserializeObject<SubscriptionModel>(getResult);
+            return PaystackJson.Deserialize<SubscriptionListModel>(getResult);
         }
         /// <summary>
         /// code (required) - Subscription code
@@ -108,7 +105,7 @@ namespace PayStackDotNetSDK.Methods.Subscription
            { "token", token }
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<SubscriptionModel>(content);
+            return PaystackJson.Deserialize<SubscriptionModel>(content);
         }
         public async Task<SubscriptionModel> EnableSubscription(string code, string token)
         {
@@ -119,18 +116,18 @@ namespace PayStackDotNetSDK.Methods.Subscription
            { "token", token }
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<SubscriptionModel>(content);
+            return PaystackJson.Deserialize<SubscriptionModel>(content);
         }
         /// <summary>
         /// Fetch Subscription
         /// </summary>
         /// <param name="id_or_subscription_code"></param>
         /// <returns></returns>
-        public async Task<SubscriptionModel> FetchSubscription(string id_or_subscription_code)
+        public async Task<SubscriptionFetchModel> FetchSubscription(string id_or_subscription_code)
         {
             var url = GetUrl(id_or_subscription_code);
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<SubscriptionModel>(getResult);
+            return PaystackJson.Deserialize<SubscriptionFetchModel>(getResult);
         }
     }
 }

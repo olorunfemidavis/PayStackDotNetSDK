@@ -20,7 +20,7 @@ namespace PayStackDotNetSDK.Methods.Invoices
         }
         static String GetContent(Dictionary<string, string> values)
         {
-            return JsonConvert.SerializeObject(values);
+            return PaystackJson.Serialize(values);
         }
         static string GetUrl(String url)
         {
@@ -49,7 +49,7 @@ namespace PayStackDotNetSDK.Methods.Invoices
            { "amount", $"{amount_in_kobo}" },
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<InvoiceResponseModel>(content);
+            return PaystackJson.Deserialize<InvoiceResponseModel>(content);
         }
         /// <summary>
         /// Create Invoice with full params
@@ -59,8 +59,8 @@ namespace PayStackDotNetSDK.Methods.Invoices
         public async Task<InvoiceResponseModel> CreateInvoice(InvoiceRequestModel invoiceRequest)
         {
             string url = GetUrl();
-            var content = await BaseClient.PostEntities(url, JsonConvert.SerializeObject(invoiceRequest), this._secretKey);
-            return JsonConvert.DeserializeObject<InvoiceResponseModel>(content);
+            var content = await BaseClient.PostEntities(url, PaystackJson.Serialize(invoiceRequest), this._secretKey);
+            return PaystackJson.Deserialize<InvoiceResponseModel>(content);
         }
         /// <summary>
         /// List Invoices
@@ -70,7 +70,7 @@ namespace PayStackDotNetSDK.Methods.Invoices
         {
             var url = GetUrl();
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<InvoiceListResponseModel>(getResult);
+            return PaystackJson.Deserialize<InvoiceListResponseModel>(getResult);
         }
         /// <summary>
         /// List Invoices with params
@@ -80,18 +80,15 @@ namespace PayStackDotNetSDK.Methods.Invoices
         public async Task<InvoiceListResponseModel> ListInvoices(InvoiceListRequestModel requestModel)
         {
             var url = GetUrl("?");
-            var properties = from p in requestModel.GetType().GetProperties()
-                             where p.GetValue(requestModel, null) != null
-                             select p.Name + "=" + HttpUtility.UrlEncode(p.GetValue(requestModel, null).ToString());
-            string queryString = url + String.Join("&", properties.ToArray());
+            string queryString = url + PaystackJson.Query(requestModel);
             var getResult = await BaseClient.GetEntities(queryString, this._secretKey);
-            return JsonConvert.DeserializeObject<InvoiceListResponseModel>(getResult);
+            return PaystackJson.Deserialize<InvoiceListResponseModel>(getResult);
         }
         public async Task<ViewInvoiceResponseModel> ViewInvoice(string REQUEST_ID_OR_CODE)
         {
             string url = GetUrl(REQUEST_ID_OR_CODE);
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<ViewInvoiceResponseModel>(getResult);
+            return PaystackJson.Deserialize<ViewInvoiceResponseModel>(getResult);
         }
         /// <summary>
         /// Note that a key is added called pending_amount when you fetch an invoice. This is because when paying for an invoice, you can choose to pay part but not all. Whenever a successful transaction is made, the key updates to reveal what’s left of the invoice to pay.
@@ -102,7 +99,7 @@ namespace PayStackDotNetSDK.Methods.Invoices
         {
             var url = GetUrl($"verify/{ID_OR_CODE}");
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<VerifyInvoiceResponseModel>(getResult);
+            return PaystackJson.Deserialize<VerifyInvoiceResponseModel>(getResult);
         }
         /// <summary>
         /// Send Notification
@@ -117,7 +114,7 @@ namespace PayStackDotNetSDK.Methods.Invoices
            { "", "" }
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<InvoiceResponseModel>(content);
+            return PaystackJson.Deserialize<InvoiceResponseModel>(content);
         }
         /// <summary>
         /// GET Invoice Total
@@ -127,7 +124,7 @@ namespace PayStackDotNetSDK.Methods.Invoices
         {
             var url = GetUrl("totals");
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<InvoiceTotalsResponseModel>(getResult);
+            return PaystackJson.Deserialize<InvoiceTotalsResponseModel>(getResult);
         }
         /// <summary>
         /// POST Finalize Invoice
@@ -135,7 +132,7 @@ namespace PayStackDotNetSDK.Methods.Invoices
         /// <param name="ID_OR_CODE"></param>
         /// <param name="send_notification"></param>
         /// <returns></returns>
-        public async Task<InvoiceResponseModel> FinalizeInvoice(string ID_OR_CODE, bool send_notification)
+        public async Task<InvoiceUpdateResponseModel> FinalizeInvoice(string ID_OR_CODE, bool send_notification)
         {
             string url = GetUrl($"finalize/{ID_OR_CODE}");
             var values = new Dictionary<string, string>
@@ -143,7 +140,7 @@ namespace PayStackDotNetSDK.Methods.Invoices
            { "send_notification", $"{send_notification}" }
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<InvoiceResponseModel>(content);
+            return PaystackJson.Deserialize<InvoiceUpdateResponseModel>(content);
         }
         /// <summary>
         /// PUT Update Invoice
@@ -154,8 +151,8 @@ namespace PayStackDotNetSDK.Methods.Invoices
         public async Task<InvoiceUpdateResponseModel> UpdateInvoice(string ID_OR_CODE, InvoiceRequestModel invoiceRequest)
         {
             string url = GetUrl(ID_OR_CODE);
-            var content = await BaseClient.PutEntities(url, JsonConvert.SerializeObject(invoiceRequest), this._secretKey);
-            return JsonConvert.DeserializeObject<InvoiceUpdateResponseModel>(content);
+            var content = await BaseClient.PutEntities(url, PaystackJson.Serialize(invoiceRequest), this._secretKey);
+            return PaystackJson.Deserialize<InvoiceUpdateResponseModel>(content);
         }
         /// <summary>
         /// POST Archive Invoice
@@ -170,7 +167,7 @@ namespace PayStackDotNetSDK.Methods.Invoices
            { "", "" }
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<GeneralResponseModel>(content);
+            return PaystackJson.Deserialize<GeneralResponseModel>(content);
         }        
     }
 }

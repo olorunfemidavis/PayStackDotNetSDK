@@ -7,6 +7,6 @@ namespace Tester.Web.Helpers
 {
     public class Credential
     {
-         public static string Key = Environment.GetEnvironmentVariable("paystackkey");
+         public static string Key = Environment.GetEnvironmentVariable("paystack_test");
     }
 }

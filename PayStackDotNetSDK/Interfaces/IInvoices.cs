@@ -20,7 +20,7 @@ namespace PayStackDotNetSDK.Interfaces
 
         Task<InvoiceTotalsResponseModel> InvoiceTotals();
 
-        Task<InvoiceResponseModel> FinalizeInvoice(string ID_OR_CODE, bool send_notification);
+        Task<InvoiceUpdateResponseModel> FinalizeInvoice(string ID_OR_CODE, bool send_notification);
 
         Task<InvoiceUpdateResponseModel> UpdateInvoice(string ID_OR_CODE, InvoiceRequestModel invoiceRequest);
 

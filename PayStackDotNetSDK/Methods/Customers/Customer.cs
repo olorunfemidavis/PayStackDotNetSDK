@@ -20,7 +20,7 @@ namespace PayStackDotNetSDK.Methods.Customers
         }
         static String GetContent(Dictionary<string, string> values)
         {
-            return JsonConvert.SerializeObject(values);
+            return PaystackJson.Serialize(values);
         }
         static string GetUrl(String url)
         {
@@ -42,30 +42,36 @@ namespace PayStackDotNetSDK.Methods.Customers
            { "email", email },
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<CustomerCreationResponse>(content);
+            return PaystackJson.Deserialize<CustomerCreationResponse>(content);
         }
         public async Task<CustomerCreationResponse> CreateCustomer(CustomersModel customer)
         {
             string url = GetUrl();
-            var content = await BaseClient.PostEntities(url, JsonConvert.SerializeObject(customer), this._secretKey);
-            return JsonConvert.DeserializeObject<CustomerCreationResponse>(content);
+            var content = await BaseClient.PostEntities(url, PaystackJson.Serialize(customer), this._secretKey);
+            return PaystackJson.Deserialize<CustomerCreationResponse>(content);
         }
         public async Task<CustomerListResponse> ListCustomers()
         {
             var url = GetUrl();
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<CustomerListResponse>(getResult);
+            return PaystackJson.Deserialize<CustomerListResponse>(getResult);
         }
         public async Task<CustomerListResponse> ListCustomers(CustomersListRequestModel requestModel)
         {
             var url = GetUrl("?");
-            var properties = from p in requestModel.GetType().GetProperties()
-                             where p.GetValue(requestModel, null) != null
-                             select p.Name + "=" + HttpUtility.UrlEncode(p.GetValue(requestModel, null).ToString());
-            string queryString = url + String.Join("&", properties.ToArray());
+            string queryString = url + PaystackJson.Query(requestModel);
             var getResult = await BaseClient.GetEntities(queryString, this._secretKey);
-            return JsonConvert.DeserializeObject<CustomerListResponse>(getResult);
+            return PaystackJson.Deserialize<CustomerListResponse>(getResult);
         }
+        /// <summary>
+        /// Fetch a customer by email or customer code. Paystack no longer accepts the numeric id here.
+        /// </summary>
+        public async Task<CustomerCreationResponse> FetchCustomer(string email_or_customer_code)
+        {
+            var getResult = await BaseClient.GetEntities(GetUrl(email_or_customer_code), this._secretKey);
+            return PaystackJson.Deserialize<CustomerCreationResponse>(getResult);
+        }
+
         /// <summary>
         /// Fetch Customer using id_or_customer_code
         /// </summary>
@@ -75,17 +81,14 @@ namespace PayStackDotNetSDK.Methods.Customers
         {
             var url = GetUrl($"{id_or_customer_code}");
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<CustomerCreationResponse>(getResult);
+            return PaystackJson.Deserialize<CustomerCreationResponse>(getResult);
         }
         public async Task<CustomerCreationResponse> FetchCustomer(int id_or_customer_code, CustomerFetchRequestModel requestModel)
         {
             var url = GetUrl($"{id_or_customer_code}?");
-            var properties = from p in requestModel.GetType().GetProperties()
-                             where p.GetValue(requestModel, null) != null
-                             select p.Name + "=" + HttpUtility.UrlEncode(p.GetValue(requestModel, null).ToString());
-            string queryString = url + String.Join("&", properties.ToArray());
+            string queryString = url + PaystackJson.Query(requestModel);
             var getResult = await BaseClient.GetEntities(queryString, this._secretKey);
-            return JsonConvert.DeserializeObject<CustomerCreationResponse>(getResult);
+            return PaystackJson.Deserialize<CustomerCreationResponse>(getResult);
         }
         /// <summary>
         /// Update Customer
@@ -95,9 +98,17 @@ namespace PayStackDotNetSDK.Methods.Customers
         /// <returns></returns>
         public async Task<CustomerCreationResponse> UpdateCustomer(int id_or_customer_code, CustomersModel customer)
         {
-            var url = GetUrl($"{id_or_customer_code}");
-            var content = await BaseClient.PutEntities(url, JsonConvert.SerializeObject(customer), this._secretKey);
-            return JsonConvert.DeserializeObject<CustomerCreationResponse>(content);
+            return await UpdateCustomer($"{id_or_customer_code}", customer);
+        }
+
+        /// <summary>
+        /// Update a customer by customer code.
+        /// </summary>
+        public async Task<CustomerCreationResponse> UpdateCustomer(string customer_code, CustomersModel customer)
+        {
+            var url = GetUrl(customer_code);
+            var content = await BaseClient.PutEntities(url, PaystackJson.Serialize(customer), this._secretKey);
+            return PaystackJson.Deserialize<CustomerCreationResponse>(content);
         }
         /// <summary>
         /// White/blacklist Customer
@@ -116,7 +127,7 @@ namespace PayStackDotNetSDK.Methods.Customers
             { "risk_action", risk_action },
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<CustomerCreationResponse>(content);
+            return PaystackJson.Deserialize<CustomerCreationResponse>(content);
         }
         public async Task<CustomerCreationResponse> DeactivateCustomerAuthorization(string authorization_code)
         {
@@ -126,7 +137,7 @@ namespace PayStackDotNetSDK.Methods.Customers
            { "authorization_code", authorization_code },
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<CustomerCreationResponse>(content);
+            return PaystackJson.Deserialize<CustomerCreationResponse>(content);
         }
     }
 }

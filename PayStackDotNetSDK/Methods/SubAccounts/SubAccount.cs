@@ -20,7 +20,7 @@ namespace PayStackDotNetSDK.Methods.Subaccounts
         }
         static String GetContent(Dictionary<string, string> values)
         {
-            return JsonConvert.SerializeObject(values);
+            return PaystackJson.Serialize(values);
         }
         static string GetUrl(String url)
         {
@@ -45,7 +45,7 @@ namespace PayStackDotNetSDK.Methods.Subaccounts
            { "percentage_charge", $"{percentage_charge}" },
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<SubAccountResponseModel>(content);
+            return PaystackJson.Deserialize<SubAccountResponseModel>(content);
         }
         /// <summary>
         /// Receive payments for the created subaccount by providing their code when doing a transaction. 
@@ -55,25 +55,22 @@ namespace PayStackDotNetSDK.Methods.Subaccounts
         public async Task<SubAccountResponseModel> CreateSubAccount(SubAccountModel subAccount)
         {
             string url = GetUrl();
-            var content = await BaseClient.PostEntities(url, JsonConvert.SerializeObject(subAccount), this._secretKey);
-            return JsonConvert.DeserializeObject<SubAccountResponseModel>(content);
+            var content = await BaseClient.PostEntities(url, PaystackJson.Serialize(subAccount), this._secretKey);
+            return PaystackJson.Deserialize<SubAccountResponseModel>(content);
         }
 
         public async Task<SubAccountListModel> ListSubAccounts()
         {
             var url = GetUrl();
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<SubAccountListModel>(getResult);
+            return PaystackJson.Deserialize<SubAccountListModel>(getResult);
         }
         public async Task<SubAccountListModel> ListSubAccounts(ListSubAccountsRequestModel requestModel)
         {
             var url = GetUrl("?");
-            var properties = from p in requestModel.GetType().GetProperties()
-                             where p.GetValue(requestModel, null) != null
-                             select p.Name + "=" + HttpUtility.UrlEncode(p.GetValue(requestModel, null).ToString());
-            string queryString = url + String.Join("&", properties.ToArray());
+            string queryString = url + PaystackJson.Query(requestModel);
             var getResult = await BaseClient.GetEntities(queryString, this._secretKey);
-            return JsonConvert.DeserializeObject<SubAccountListModel>(getResult);
+            return PaystackJson.Deserialize<SubAccountListModel>(getResult);
         }
         /// <summary>
         /// Fetch Subaccount
@@ -84,7 +81,7 @@ namespace PayStackDotNetSDK.Methods.Subaccounts
         {
             var url = GetUrl(id_or_slug);
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<SubAccountResponseModel>(getResult);
+            return PaystackJson.Deserialize<SubAccountResponseModel>(getResult);
         }
         public async Task<SubAccountResponseModel> UpdateSubAccount(string id_or_slug, string business_name, string settlement_bank_code, string account_number,
                                float percentage_charge)
@@ -97,14 +94,14 @@ namespace PayStackDotNetSDK.Methods.Subaccounts
            { "account_number", $"{account_number}" },
            { "percentage_charge", $"{percentage_charge}" },
         };
-            var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<SubAccountResponseModel>(content);
+            var content = await BaseClient.PutEntities(url, GetContent(values), this._secretKey);
+            return PaystackJson.Deserialize<SubAccountResponseModel>(content);
         }
         public async Task<SubAccountResponseModel> CreateSubAccount(string id_or_slug, SubAccountModel subAccount)
         {
             string url = GetUrl(id_or_slug);
-            var content = await BaseClient.PostEntities(url, JsonConvert.SerializeObject(subAccount), this._secretKey);
-            return JsonConvert.DeserializeObject<SubAccountResponseModel>(content);
+            var content = await BaseClient.PutEntities(url, PaystackJson.Serialize(subAccount), this._secretKey);
+            return PaystackJson.Deserialize<SubAccountResponseModel>(content);
         }
 
     }

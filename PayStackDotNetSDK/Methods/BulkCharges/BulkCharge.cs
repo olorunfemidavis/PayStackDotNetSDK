@@ -21,7 +21,7 @@ namespace PayStackDotNetSDK.Methods.BulkCharges
         }
         static String GetContent(Dictionary<string, string> values)
         {
-            return JsonConvert.SerializeObject(values);
+            return PaystackJson.Serialize(values);
         }
         static string GetUrl(String url)
         {
@@ -42,15 +42,23 @@ namespace PayStackDotNetSDK.Methods.BulkCharges
         public async Task<InitiateBulkChargeResponseModel> InitiateBulkCharge(List<ChargePaymentRequestModel> chargePayments)
         {
             string url = GetUrl();
-            var content = await BaseClient.PostEntities(url, JsonConvert.SerializeObject(chargePayments), this._secretKey);
-            return JsonConvert.DeserializeObject<InitiateBulkChargeResponseModel>(content);
+            var items = chargePayments.Select(c => new
+            {
+                authorization = c.authorization ?? c.authorization_code,
+                c.amount,
+                c.reference,
+                c.email,
+                c.metadata
+            });
+            var content = await BaseClient.PostEntities(url, PaystackJson.Serialize(items), this._secretKey);
+            return PaystackJson.Deserialize<InitiateBulkChargeResponseModel>(content);
         }
 
         public async Task<ListBulkChargeBatchesResponseModel> ListBulkChargeBatches()
         {
             var url = GetUrl();
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<ListBulkChargeBatchesResponseModel>(getResult);
+            return PaystackJson.Deserialize<ListBulkChargeBatchesResponseModel>(getResult);
         }
         /// <summary>
         /// GET List Bulk Charge Batches
@@ -61,12 +69,9 @@ namespace PayStackDotNetSDK.Methods.BulkCharges
         public async Task<ListBulkChargeBatchesResponseModel> ListBulkChargeBatches(GeneralListRequestModel requestModel)
         {
             var url = GetUrl("?");
-            var properties = from p in requestModel.GetType().GetProperties()
-                             where p.GetValue(requestModel, null) != null
-                             select p.Name + "=" + HttpUtility.UrlEncode(p.GetValue(requestModel, null).ToString());
-            string queryString = url + String.Join("&", properties.ToArray());
+            string queryString = url + PaystackJson.Query(requestModel);
             var getResult = await BaseClient.GetEntities(queryString, this._secretKey);
-            return JsonConvert.DeserializeObject<ListBulkChargeBatchesResponseModel>(getResult);
+            return PaystackJson.Deserialize<ListBulkChargeBatchesResponseModel>(getResult);
         }
         /// <summary>
         /// GET Fetch Bulk Charge Batch
@@ -78,7 +83,7 @@ namespace PayStackDotNetSDK.Methods.BulkCharges
         {
             var url = GetUrl(id_or_code);
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<FetchBulkChargeBatchResponseModel>(getResult);
+            return PaystackJson.Deserialize<FetchBulkChargeBatchResponseModel>(getResult);
         }
         /// <summary>
         ///  GET Fetch Charges in a Batch
@@ -90,7 +95,7 @@ namespace PayStackDotNetSDK.Methods.BulkCharges
         {
             var url = GetUrl($"{id_or_code}/charges");
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<FetchChargesInBatchResponseModel>(getResult);
+            return PaystackJson.Deserialize<FetchChargesInBatchResponseModel>(getResult);
         }
         /// <summary>
         /// GET Fetch Charges in a Batch
@@ -102,12 +107,9 @@ namespace PayStackDotNetSDK.Methods.BulkCharges
         public async Task<FetchChargesInBatchResponseModel> FetchChargesInBatch(string id_or_code,FetchChargesInBatchRequestModel requestModel)
         {
             var url = GetUrl($"{id_or_code}/charges?");
-            var properties = from p in requestModel.GetType().GetProperties()
-                             where p.GetValue(requestModel, null) != null
-                             select p.Name + "=" + HttpUtility.UrlEncode(p.GetValue(requestModel, null).ToString());
-            string queryString = url + String.Join("&", properties.ToArray());
+            string queryString = url + PaystackJson.Query(requestModel);
             var getResult = await BaseClient.GetEntities(queryString, this._secretKey);
-            return JsonConvert.DeserializeObject<FetchChargesInBatchResponseModel>(getResult);
+            return PaystackJson.Deserialize<FetchChargesInBatchResponseModel>(getResult);
         }
         /// <summary>
         /// GET Pause Bulk Charge Batch
@@ -119,7 +121,7 @@ namespace PayStackDotNetSDK.Methods.BulkCharges
         {
             var url = GetUrl($"pause/{batch_code}");
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<GeneralResponseModel>(getResult);
+            return PaystackJson.Deserialize<GeneralResponseModel>(getResult);
         }
         /// <summary>
         /// GET Resume Bulk Charge Batch
@@ -131,7 +133,7 @@ namespace PayStackDotNetSDK.Methods.BulkCharges
         {
             var url = GetUrl($"resume/{batch_code}");
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<GeneralResponseModel>(getResult);
+            return PaystackJson.Deserialize<GeneralResponseModel>(getResult);
         }
     }
 }

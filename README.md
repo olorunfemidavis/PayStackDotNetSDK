@@ -4,7 +4,7 @@ Visit [Paystack](https://paystack.com) for Setup.
 
 ### Prerequisites
 
-This Library require .Net framework 4.6 or higher
+Works with .NET Framework 4.6.1 or higher, and with .NET Core 2.0 up to .NET 11.
 
 
 ### Installing
@@ -22,7 +22,10 @@ Some parts of this project were taken from Paystack.Net.SDK.
 * Mark Adesina -  [Github](https://github.com/developerslearnit/Paystack.Net.SDK)
 
 ## Sample Project
-This project[alpha stage] showcases some uses of PayStackDotNetSDK methods.  [Github](https://github.com/fzany/PayStackDotNetSDK/tree/master/Tester.Web)
+This project[alpha stage] showcases some uses of PayStackDotNetSDK methods.  [Github](https://github.com/olorunfemidavis/PayStackDotNetSDK/tree/master/Tester.Web)
+
+## Tests
+`dotnet test` runs the offline tests. To also run the live tests against Paystack in test mode, set the `paystack_test` environment variable to your `sk_test_` key. They create test customers, plans, charges and refunds in that account. Live keys are refused.
 
 ## License
 
@@ -75,7 +78,7 @@ using PayStackDotNetSDK.Models.Transactions;
         protected async void InitializeTransaction()
         {
             var connectionInstance = new PaystackTransaction(Credential.Key);
-            var response = await connectionInstance.InitializeTransaction(new TransactionRequestModel() { firstName="firstname", lastName="lastname", amount=1000000, currency = PayStackDotNetSDK.Helpers.Constants.Currency.Naira, email="email@email.com", metadata = new PaystackMetadata() { referrer="email@email.com" }, transaction_charge=4000 });
+            var response = await connectionInstance.InitializeTransaction(new TransactionRequestModel() { firstName="firstname", lastName="lastname", amount=1000000, currency = PayStackDotNetSDK.Helpers.Constants.Currency.Naira, email="email@email.com", metadata = new Metadata() { referrer="email@email.com", extra = new Dictionary<string, object> { ["cart_id"] = 398 } }, transaction_charge=4000 });
             if (response.status)
             {
                 Response.AddHeader("Access-Control-Allow-Origin", "*");
@@ -209,7 +212,7 @@ using PayStackDotNetSDK.Models.Transactions;
         protected async void RequestReauthorization()
         {
             var connectionInstance = new PaystackTransaction(Credential.Key);
-            var response = await connectionInstance.RequestReAuthorization(new RequestReAuthorizationRequestModel() { amount = 4000, authorization_code = "authorization_code", currency = PayStackDotNetSDK.Helpers.Constants.Currency.Naira, email = "email@email.com", reference = "reference", metadata = new PaystackRequestReAuthorizationMetadata() { custom_fields = new PaystackList<RequestReAuthorizationCustomField>() { new PaystackRequestReAuthorizationCustomField() { display_name = "display_name", value = "value", variable_name = "variable_name" } } } });
+            var response = await connectionInstance.RequestReAuthorization(new RequestReAuthorizationRequestModel() { amount = 4000, authorization_code = "authorization_code", currency = PayStackDotNetSDK.Helpers.Constants.Currency.Naira, email = "email@email.com", reference = "reference", metadata = new RequestReAuthorizationMetadata() { custom_fields = new List<RequestReAuthorizationCustomField>() { new RequestReAuthorizationCustomField() { display_name = "display_name", value = "value", variable_name = "variable_name" } } } });
         }
  
  
@@ -251,8 +254,8 @@ using PayStackDotNetSDK.Models.Plans;
 
 ### Subscriptions
 add namespaces: 
-using PayStackDotNetSDK.Methods.Subscriptions;
-using PayStackDotNetSDK.Models.Subscriptions;
+using PayStackDotNetSDK.Methods.Subscription;
+using PayStackDotNetSDK.Models.Subscription;
 
 ### Payment Pages
 add namespaces: 

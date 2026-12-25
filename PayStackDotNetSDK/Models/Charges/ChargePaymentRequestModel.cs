@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using Newtonsoft.Json;
+using PayStackDotNetSDK.Helpers;
+using System.Collections.Generic;
 
 namespace PayStackDotNetSDK.Models.Charges
 {
@@ -21,6 +23,14 @@ namespace PayStackDotNetSDK.Models.Charges
 
         public string pin { get; set; }
         public string authorization_code { get; set; }
+        /// <summary>
+        /// The name bulk charges use for the authorization code. Filled from authorization_code when left empty.
+        /// </summary>
+        public string authorization { get; set; }
+        /// <summary>
+        /// Unique reference for this charge. Optional.
+        /// </summary>
+        public string reference { get; set; }
 
     }
     /// <summary>
@@ -45,8 +55,15 @@ namespace PayStackDotNetSDK.Models.Charges
         public string variable_name { get; set; }
     }
 
+    [JsonConverter(typeof(MetadataConverter))]
     public class Metadata
     {
+        /// <summary>
+        /// Any other metadata, sent to and read from Paystack as top level keys.
+        /// </summary>
+        [JsonExtensionData]
+        public Dictionary<string, object> extra { get; set; }
+
         public List<CustomField> custom_fields { get; set; }
     }
 

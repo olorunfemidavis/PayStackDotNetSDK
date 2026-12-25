@@ -16,13 +16,9 @@ namespace PayStackDotNetSDK.Methods.Banks
 
         public async Task<BankListResponseModel> ListBanks()
         {
-            var client = HttpConnection.CreateClient(this._secretKey);
+            var json = await BaseClient.GetEntities("bank", this._secretKey);
 
-            var response = await client.GetAsync("https://api.paystack.co/bank");
-
-            var json = await response.Content.ReadAsStringAsync();
-
-            return JsonConvert.DeserializeObject<BankListResponseModel>(json);
+            return PaystackJson.Deserialize<BankListResponseModel>(json);
         }
     }
 }

@@ -11,7 +11,7 @@ namespace PayStackDotNetSDK.Models.Refunds
     public class Data
     {
         public int dispute { get; set; }
-        public int transaction { get; set; }
+        public RefundTransaction transaction { get; set; }
         public string currency { get; set; }
         public int amount { get; set; }
         public string channel { get; set; }
@@ -27,5 +27,19 @@ namespace PayStackDotNetSDK.Models.Refunds
         public int id { get; set; }
         public DateTime createdAt { get; set; }
         public DateTime updatedAt { get; set; }
+    }
+
+    /// <summary>
+    /// The transaction that was refunded.
+    /// </summary>
+    public class RefundTransaction
+    {
+        public long id { get; set; }
+        public string domain { get; set; }
+        public string reference { get; set; }
+        public long amount { get; set; }
+        public DateTime? paid_at { get; set; }
+        public string channel { get; set; }
+        public string currency { get; set; }
     }
 }

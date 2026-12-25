@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using PayStackDotNetSDK.Helpers;
+using System;
 using System.Collections.Generic;
 
 namespace PayStackDotNetSDK.Models.Charges
@@ -9,8 +11,15 @@ namespace PayStackDotNetSDK.Models.Charges
         public string message { get; set; }
         public PendingChargeData data { get; set; }
     }
+    [JsonConverter(typeof(MetadataConverter))]
     public class PendingChargeMetadata
     {
+        /// <summary>
+        /// Any other metadata, sent to and read from Paystack as top level keys.
+        /// </summary>
+        [JsonExtensionData]
+        public Dictionary<string, object> extra { get; set; }
+
         public string referrer { get; set; }
     }
 

@@ -19,7 +19,7 @@ namespace PayStackDotNetSDK.Methods.Plans
         }
         static String GetContent(Dictionary<string, string> values)
         {
-            return JsonConvert.SerializeObject(values);
+            return PaystackJson.Serialize(values);
         }
         static string GetUrl(String url)
         {
@@ -41,19 +41,19 @@ namespace PayStackDotNetSDK.Methods.Plans
             { "interval", interval },
         };
             var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<PlanResponseModel>(content);
+            return PaystackJson.Deserialize<PlanResponseModel>(content);
         }
         public async Task<PlanResponseModel> CreatePlan(PlanRequestModel planRequest)
         {
             string url = GetUrl();
-            var content = await BaseClient.PostEntities(url, JsonConvert.SerializeObject(planRequest), this._secretKey);
-            return JsonConvert.DeserializeObject<PlanResponseModel>(content);
+            var content = await BaseClient.PostEntities(url, PaystackJson.Serialize(planRequest), this._secretKey);
+            return PaystackJson.Deserialize<PlanResponseModel>(content);
         }
         public async Task<PlanListModel> ListPlans()
         {
             var url = GetUrl();
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<PlanListModel>(getResult);
+            return PaystackJson.Deserialize<PlanListModel>(getResult);
         }
         /// <summary>
         /// List Plans with Query Params
@@ -63,19 +63,16 @@ namespace PayStackDotNetSDK.Methods.Plans
         public async Task<PlanListModel> ListPlans(PlanListRequestModel requestModel)
         {
             var url = GetUrl("?");
-            var properties = from p in requestModel.GetType().GetProperties()
-                             where p.GetValue(requestModel, null) != null
-                             select p.Name + "=" + HttpUtility.UrlEncode(p.GetValue(requestModel, null).ToString());
-            string queryString = url + String.Join("&", properties.ToArray());
+            string queryString = url + PaystackJson.Query(requestModel);
             var getResult = await BaseClient.GetEntities(queryString, this._secretKey);
-            return JsonConvert.DeserializeObject<PlanListModel>(getResult);
+            return PaystackJson.Deserialize<PlanListModel>(getResult);
         }
 
         public async Task<FetchPlanModel> FetchPlans(string id_or_plan_code)
         {
             var url = GetUrl(id_or_plan_code);
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<FetchPlanModel>(getResult);
+            return PaystackJson.Deserialize<FetchPlanModel>(getResult);
 
         }
         public async Task<PlanResponseModel> UpdatePlan(string id_or_plan_code, string name, int amount, string interval)
@@ -87,14 +84,14 @@ namespace PayStackDotNetSDK.Methods.Plans
            { "amount", $"{amount}" },
             { "interval", interval },
         };
-            var content = await BaseClient.PostEntities(url, GetContent(values), this._secretKey);
-            return JsonConvert.DeserializeObject<PlanResponseModel>(content);
+            var content = await BaseClient.PutEntities(url, GetContent(values), this._secretKey);
+            return PaystackJson.Deserialize<PlanResponseModel>(content);
         }
         public async Task<PlanResponseModel> UpdatePlan(string id_or_plan_code, PlanRequestModel planRequest)
         {
             string url = GetUrl(id_or_plan_code);
-            var content = await BaseClient.PutEntities(url, JsonConvert.SerializeObject(planRequest), this._secretKey);
-            return JsonConvert.DeserializeObject<PlanResponseModel>(content);
+            var content = await BaseClient.PutEntities(url, PaystackJson.Serialize(planRequest), this._secretKey);
+            return PaystackJson.Deserialize<PlanResponseModel>(content);
         }
 
     }

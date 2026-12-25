@@ -19,7 +19,7 @@ namespace PayStackDotNetSDK.Methods.Settlements
         }
         static String GetContent(Dictionary<string, string> values)
         {
-            return JsonConvert.SerializeObject(values);
+            return PaystackJson.Serialize(values);
         }
         static string GetUrl(String url)
         {
@@ -35,7 +35,7 @@ namespace PayStackDotNetSDK.Methods.Settlements
         {
             var url = GetUrl();
             var getResult = await BaseClient.GetEntities(url, this._secretKey);
-            return JsonConvert.DeserializeObject<SettlementResponseModel>(getResult);
+            return PaystackJson.Deserialize<SettlementResponseModel>(getResult);
         }
         /// <summary>
         /// GET Fetch Settlements
@@ -46,12 +46,9 @@ namespace PayStackDotNetSDK.Methods.Settlements
         public async Task<SettlementResponseModel> FetchSettlement(SettlementRequestModel requestModel)
         {
             var url = GetUrl("?");
-            var properties = from p in requestModel.GetType().GetProperties()
-                             where p.GetValue(requestModel, null) != null
-                             select p.Name + "=" + HttpUtility.UrlEncode(p.GetValue(requestModel, null).ToString());
-            string queryString = url + String.Join("&", properties.ToArray());
+            string queryString = url + PaystackJson.Query(requestModel);
             var getResult = await BaseClient.GetEntities(queryString, this._secretKey);
-            return JsonConvert.DeserializeObject<SettlementResponseModel>(getResult);
+            return PaystackJson.Deserialize<SettlementResponseModel>(getResult);
         }
 
     }
